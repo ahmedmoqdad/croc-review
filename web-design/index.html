@@ -400,20 +400,23 @@ const SUBJ='web-design',BURL='https://api.restful-api.dev/objects/ff808181a2289a
 if(!S.pid){S.pid=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){}}
 const clean=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
 let remote=null,fetchedAt=0,busy=false,pushT=null;
-async function pull(force){if(!force&&remote&&Date.now()-fetchedAt<30000)return remote;
+async function pull(force){if(!force&&remote&&Date.now()-fetchedAt<90000)return remote;
  let r;try{r=await fetch(BURL,{cache:'no-store'})}catch(e){await new Promise(z=>setTimeout(z,1500));try{r=await fetch(BURL,{cache:'no-store'})}catch(e2){throw new Error('net')}}if(!r.ok)throw new Error(r.status);const j=await r.json();remote=(j.data&&typeof j.data==='object')?j.data:{};fetchedAt=Date.now();return remote}
 function rows(d){const b=(d&&d[SUBJ])||{};return Object.entries(b).filter(([k,v])=>Array.isArray(v)&&typeof v[0]==='string'&&v[1]>=0&&v[1]<=20000).map(([k,v])=>({pid:k,name:clean(v[0])||'لاعب',score:Math.trunc(v[1]),lv:Math.trunc(v[2]||0),t:v[3]||0})).sort((a,b)=>b.score-a.score||a.t-b.t)}
-async function sendNow(){if(busy||!S.name)return;busy=true;try{const d=await pull(true);d[SUBJ]=d[SUBJ]||{};const old=d[SUBJ][S.pid];const sc=Math.max(S.xp,old?old[1]:0);
+async function sendNow(){if(busy||!S.name)return;busy=true;S.lastSend=Date.now();try{const d=await pull(true);d[SUBJ]=d[SUBJ]||{};const old=d[SUBJ][S.pid];const sc=Math.max(S.xp,old?old[1]:0);
  d[SUBJ][S.pid]=[S.name,sc,done(),old&&old[1]>=S.xp?old[3]:Date.now()];
- const r=await fetch(BURL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'croc-board',data:d})});if(r.ok){S.sent=S.xp;S.sentName=S.name;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){};remote=d;fetchedAt=Date.now();rank()}}catch(e){}busy=false}
-window.BRD={push(){if(!S.name||(S.sent===S.xp&&S.sentName===S.name))return;clearTimeout(pushT);pushT=setTimeout(sendNow,4000)}};
+ const r=await fetch(BURL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'croc-board',data:d})});if(r.ok){S.sent=S.xp;S.sentName=S.name;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){};remote=d;fetchedAt=Date.now();rank()}else if(r.status===405||r.status===429){S.blockUntil=Date.now()+3600000;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){}}}catch(e){if(e.message==='405'||e.message==='429'){S.blockUntil=Date.now()+3600000;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e2){}}}busy=false}
+// Save requests: the free store allows ~50 requests a day per user, so send at most once every 3 minutes.
+const GAP=180000;
+window.BRD={push(){if(!S.name||(S.sent===S.xp&&S.sentName===S.name))return;if(S.blockUntil&&Date.now()<S.blockUntil)return;clearTimeout(pushT);const wait=Math.max(5000,(S.lastSend||0)+GAP-Date.now());pushT=setTimeout(sendNow,wait)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.name&&S.sent!==S.xp&&Date.now()-(S.lastSend||0)>60000&&!(S.blockUntil&&Date.now()<S.blockUntil)){clearTimeout(pushT);sendNow()}});
 function rank(){if(!remote||!S.name)return;const i=rows(remote).findIndex(x=>x.pid===S.pid);const h=$('#hRank');if(i>=0){h.hidden=false;h.querySelector('span').textContent=i+1}}
 async function board(force){go('board');const L=$('#brd');L.innerHTML='<li><span class="nm">جاري التحميل... 🐊</span></li>';
  try{const d=await pull(force);const R=rows(d);const me=R.findIndex(x=>x.pid===S.pid);
   $('#meCard').innerHTML=S.name?`<b style="font-size:18px">${E(S.name)}</b> | ⭐ ${S.xp} نقطة | ${me>=0?`ترتيبك <b>#${me+1}</b> من ${R.length}`:'نتيجتك راح تنضاف بعد أول جولة'}`:'ما كتبت اسمك بعد. <button class="btn g" id="meName" style="margin-top:8px">اكتب اسمك ونافس</button>';
   const mb=$('#meName');if(mb)mb.onclick=askName;
   L.innerHTML=R.length?R.slice(0,50).map((x,i)=>`<li class="${x.pid===S.pid?'me':''}"><span class="r">${i+1}</span><span class="nm">${E(x.name)}<small>🏆 ${x.lv}/6 مستويات</small></span><span class="sc">⭐ ${x.score}</span></li>`).join(''):'<li><span class="nm">لسه محد لعب. كون أنت الأول!</span></li>';rank()}
- catch(e){L.innerHTML='<li><span class="nm">ما كدرنا نجيب اللوحة هسه'+(e.message==='net'?' (المتصفح أو النت مانع الاتصال، إذا عندك مانع إعلانات طفيه لهالموقع أو جرب من التلفون)':' (رمز '+E(e.message)+'، جرب بعد شوية)')+'. نقاطك محفوظة وتنرسل لحالها من يرجع الاتصال.</span></li>'}}
+ catch(e){L.innerHTML='<li><span class="nm">ما كدرنا نجيب اللوحة هسه'+(e.message==='405'||e.message==='429'?' (وصلت حد الاستخدام اليومي من هالجهاز أو هالنت، يرجع يشتغل خلال 24 ساعة، أو افتح من التلفون بنت الموبايل)':e.message==='net'?' (المتصفح أو النت مانع الاتصال، إذا عندك مانع إعلانات طفيه لهالموقع أو جرب من التلفون)':' (رمز '+E(e.message)+'، جرب بعد شوية)')+'. نقاطك محفوظة وتنرسل لحالها من يرجع الاتصال.</span></li>'}}
 function askName(){$('#ndIn').value=S.name||'';$('#nameDlg').hidden=false;setTimeout(()=>$('#ndIn').focus(),50)}
 $('#ndOk').onclick=()=>{const n=clean($('#ndIn').value);if(n.length<2){toast('اكتب اسم من حرفين أو أكثر');return}S.name=n;$('#nameDlg').hidden=true;save();sendNow().then(()=>{if($('#v-board').classList.contains('on'))board(true)});toast('أهلاً '+n+'! 🐊')};
 $('#ndSkip').onclick=()=>{$('#nameDlg').hidden=true;S.askedName=1;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){}};
