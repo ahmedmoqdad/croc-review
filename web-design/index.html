@@ -401,7 +401,7 @@ if(!S.pid){S.pid=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toStr
 const clean=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
 let remote=null,fetchedAt=0,busy=false,pushT=null;
 async function pull(force){if(!force&&remote&&Date.now()-fetchedAt<30000)return remote;
- const r=await fetch(BURL,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();remote=(j.data&&typeof j.data==='object')?j.data:{};fetchedAt=Date.now();return remote}
+ let r;try{r=await fetch(BURL,{cache:'no-store'})}catch(e){await new Promise(z=>setTimeout(z,1500));try{r=await fetch(BURL,{cache:'no-store'})}catch(e2){throw new Error('net')}}if(!r.ok)throw new Error(r.status);const j=await r.json();remote=(j.data&&typeof j.data==='object')?j.data:{};fetchedAt=Date.now();return remote}
 function rows(d){const b=(d&&d[SUBJ])||{};return Object.entries(b).filter(([k,v])=>Array.isArray(v)&&typeof v[0]==='string'&&v[1]>=0&&v[1]<=20000).map(([k,v])=>({pid:k,name:clean(v[0])||'لاعب',score:Math.trunc(v[1]),lv:Math.trunc(v[2]||0),t:v[3]||0})).sort((a,b)=>b.score-a.score||a.t-b.t)}
 async function sendNow(){if(busy||!S.name)return;busy=true;try{const d=await pull(true);d[SUBJ]=d[SUBJ]||{};const old=d[SUBJ][S.pid];const sc=Math.max(S.xp,old?old[1]:0);
  d[SUBJ][S.pid]=[S.name,sc,done(),old&&old[1]>=S.xp?old[3]:Date.now()];
@@ -413,7 +413,7 @@ async function board(force){go('board');const L=$('#brd');L.innerHTML='<li><span
   $('#meCard').innerHTML=S.name?`<b style="font-size:18px">${E(S.name)}</b> | ⭐ ${S.xp} نقطة | ${me>=0?`ترتيبك <b>#${me+1}</b> من ${R.length}`:'نتيجتك راح تنضاف بعد أول جولة'}`:'ما كتبت اسمك بعد. <button class="btn g" id="meName" style="margin-top:8px">اكتب اسمك ونافس</button>';
   const mb=$('#meName');if(mb)mb.onclick=askName;
   L.innerHTML=R.length?R.slice(0,50).map((x,i)=>`<li class="${x.pid===S.pid?'me':''}"><span class="r">${i+1}</span><span class="nm">${E(x.name)}<small>🏆 ${x.lv}/6 مستويات</small></span><span class="sc">⭐ ${x.score}</span></li>`).join(''):'<li><span class="nm">لسه محد لعب. كون أنت الأول!</span></li>';rank()}
- catch(e){L.innerHTML='<li><span class="nm">ما كدرنا نجيب اللوحة هسه. تأكد من النت وجرب حدّث.</span></li>'}}
+ catch(e){L.innerHTML='<li><span class="nm">ما كدرنا نجيب اللوحة هسه'+(e.message==='net'?' (المتصفح أو النت مانع الاتصال، إذا عندك مانع إعلانات طفيه لهالموقع أو جرب من التلفون)':' (رمز '+E(e.message)+'، جرب بعد شوية)')+'. نقاطك محفوظة وتنرسل لحالها من يرجع الاتصال.</span></li>'}}
 function askName(){$('#ndIn').value=S.name||'';$('#nameDlg').hidden=false;setTimeout(()=>$('#ndIn').focus(),50)}
 $('#ndOk').onclick=()=>{const n=clean($('#ndIn').value);if(n.length<2){toast('اكتب اسم من حرفين أو أكثر');return}S.name=n;$('#nameDlg').hidden=true;save();sendNow().then(()=>{if($('#v-board').classList.contains('on'))board(true)});toast('أهلاً '+n+'! 🐊')};
 $('#ndSkip').onclick=()=>{$('#nameDlg').hidden=true;S.askedName=1;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){}};
