@@ -1,17 +1,14 @@
 // Leaderboard API for the croc-review study games.
 const http = require('http');
-const { Pool } = require('pg');
-
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === '1' ? { rejectUnauthorized: false } : false });
+// In-memory store. Free hosting restarts wipe it, so every game client re-sends
+// its own best score each time it opens: the board rebuilds itself.
+const DB = new Map(); // subject -> Map(pid -> {name,score,levels,updated})
 const SUBJECTS = /^[a-z0-9-]{2,40}$/;
 const hits = new Map();
 
-async function init() {
-  await pool.query(`CREATE TABLE IF NOT EXISTS scores (
-    subject TEXT NOT NULL, pid TEXT NOT NULL, name TEXT NOT NULL,
-    score INTEGER NOT NULL DEFAULT 0, levels INTEGER NOT NULL DEFAULT 0,
-    updated TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (subject, pid))`);
-}
+async function init() {}
+const board = s => { if (!DB.has(s)) DB.set(s, new Map()); return DB.get(s); };
+const sorted = s => [...board(s).entries()].sort((a, b) => b[1].score - a[1].score || a[1].updated - b[1].updated);
 
 function send(res, code, obj) {
   res.writeHead(code, {
@@ -51,9 +48,8 @@ const server = http.createServer(async (req, res) => {
       const subject = url.searchParams.get('subject') || '';
       if (!SUBJECTS.test(subject)) return send(res, 400, { error: 'subject' });
       const lim = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 100);
-      const r = await pool.query('SELECT pid, name, score, levels, updated FROM scores WHERE subject=$1 ORDER BY score DESC, updated ASC LIMIT $2', [subject, lim]);
-      const rows = r.rows.map(x => ({ id: x.pid.slice(0, 6), name: x.name, score: x.score, levels: x.levels }));
-      return send(res, 200, { rows });
+      const rows = sorted(subject).slice(0, lim).map(([pid, x]) => ({ id: pid.slice(0, 6), name: x.name, score: x.score, levels: x.levels }));
+      return send(res, 200, { rows, total: board(subject).size });
     }
     if (req.method === 'POST' && url.pathname === '/score') {
       const b = await body(req);
@@ -61,11 +57,13 @@ const server = http.createServer(async (req, res) => {
       const score = Math.trunc(Number(b.score)), levels = Math.trunc(Number(b.levels) || 0);
       if (!SUBJECTS.test(subject) || !/^[a-zA-Z0-9]{12,40}$/.test(pid) || name.length < 2) return send(res, 400, { error: 'bad input' });
       if (!(score >= 0 && score <= 20000) || !(levels >= 0 && levels <= 20)) return send(res, 400, { error: 'bad score' });
-      await pool.query(`INSERT INTO scores(subject,pid,name,score,levels) VALUES($1,$2,$3,$4,$5)
-        ON CONFLICT (subject,pid) DO UPDATE SET name=EXCLUDED.name, score=GREATEST(scores.score,EXCLUDED.score),
-        levels=GREATEST(scores.levels,EXCLUDED.levels), updated=now()`, [subject, pid, name, score, levels]);
-      const rank = await pool.query('SELECT COUNT(*)::int + 1 AS r FROM scores WHERE subject=$1 AND score > (SELECT score FROM scores WHERE subject=$1 AND pid=$2)', [subject, pid]);
-      return send(res, 200, { ok: true, rank: rank.rows[0].r });
+      const b2 = board(subject);
+      if (!b2.has(pid) && b2.size >= 500) return send(res, 400, { error: 'full' });
+      const old = b2.get(pid);
+      const upd = !old || score > old.score;
+      b2.set(pid, { name, score: Math.max(score, old ? old.score : 0), levels: Math.max(levels, old ? old.levels : 0), updated: upd ? Date.now() : old.updated });
+      const rank = sorted(subject).findIndex(([p]) => p === pid) + 1;
+      return send(res, 200, { ok: true, rank, total: b2.size });
     }
     send(res, 404, { error: 'not found' });
   } catch (e) {
