@@ -38,12 +38,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 <header class="top"><div class="wrap">
  <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M10 80 Q6 50 30 44 L95 44 Q115 46 110 64 L108 80 Q60 96 10 80Z" fill="#3fb85a" stroke="#141414" stroke-width="4"/><path d="M28 48 Q32 18 62 20 L108 28 Q116 34 108 40 L60 48Z" fill="#4fcf6a" stroke="#141414" stroke-width="4"/><circle cx="50" cy="28" r="9" fill="#fff" stroke="#141414" stroke-width="3"/><circle cx="52" cy="29" r="4" fill="#141414"/><path d="M66 44 l4 5 4-5 4 5 4-5 4 5 4-5" fill="none" stroke="#fff" stroke-width="3"/></svg>
  <div><h1>تمساح <span>المواقع</span></h1><small>تصميم المواقع | امتحان السبت 26/12 | <a href="../" style="color:#fff">كل المواد</a></small></div>
- <div class="hud"><b>⭐ <span id="hXP">0</span></b><b>🏆 <span id="hLv">0</span>/6</b></div>
+ <div class="hud"><b>⭐ <span id="hXP">0</span></b><b>🏆 <span id="hLv">0</span>/6</b><b id="hRank" hidden style="cursor:pointer">#<span></span></b></div>
 </div></header>
 
 <style>
-.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--card);border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{border:0;background:none;padding:8px 2px 10px;font-weight:800;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--card);border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:8px 1px 10px;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px}
 .tabs button i{font-style:normal;font-size:22px;line-height:1}
 .tabs button[aria-selected=true]{background:var(--y);color:#141414}
 section.v{display:none;padding:16px 0}section.v.on{display:block}
@@ -136,7 +136,34 @@ h2.sec{font-size:28px;margin:0 0 10px}
  <p class="lead">من ملاحظات الأستاذ. اقراها قبل الامتحان بساعة.</p>
  <div id="focus"></div>
 </section>
+<style>
+.brd{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.brd li{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px 12px;min-height:56px}
+.brd .r{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-family:Lalezar;font-size:17px;background:var(--card)}
+.brd li:nth-child(1) .r{background:#FFD23F;color:#141414}.brd li:nth-child(2) .r{background:#d9d9d9;color:#141414}.brd li:nth-child(3) .r{background:#e0a36b;color:#141414}
+.brd .nm{font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.brd .nm small{display:block;color:var(--mut);font-size:12px}
+.brd .sc{font-family:Lalezar;font-size:20px;white-space:nowrap}
+.brd li.me{background:var(--y);color:#141414}.brd li.me .nm small{color:#141414}
+#nameDlg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+#nameDlg[hidden]{display:none}
+#nameDlg .box{width:min(420px,100%);margin:0}
+#nameDlg input{width:100%;font:inherit;font-size:18px;font-weight:800;padding:10px 12px;border:3px solid var(--line);border-radius:12px;margin:10px 0 12px;background:var(--card);color:inherit}
+</style>
+<section class="v" id="v-board">
+ <h2 class="sec">🏆 المتصدرين</h2>
+ <p class="lead">كل نجمة وكل جواب صح يزيد نقاطك ⭐. نافس جماعتك قبل الامتحان!</p>
+ <div class="box" id="meCard"></div>
+ <ol class="brd" id="brd"></ol>
+ <div class="row" style="margin-top:14px;justify-content:flex-start"><button class="btn" id="brdRef">🔄 حدّث</button><button class="btn alt" id="brdName">✏️ غيّر اسمي</button></div>
+</section>
 </main>
+<div id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box">
+ <h3 id="ndT" class="lal" style="font-size:24px;margin:0">🐊 شنو اسمك يا بطل؟</h3>
+ <p style="margin:4px 0 0;color:var(--mut);font-weight:700">اسمك يطلع بلوحة المتصدرين ويه بقية الطلاب.</p>
+ <input id="ndIn" maxlength="24" autocomplete="nickname" placeholder="مثلاً: أحمد مقداد">
+ <div class="row" style="justify-content:flex-start"><button class="btn g" id="ndOk">يلا نلعب</button><button class="btn alt" id="ndSkip">بعدين</button></div>
+</div></div>
 
 <nav class="tabs" role="tablist">
  <button data-v="map" aria-selected="true"><i>🗺️</i>المستويات</button>
@@ -144,6 +171,7 @@ h2.sec{font-size:28px;margin:0 0 10px}
  <button data-v="games"><i>🎮</i>ألعاب</button>
  <button data-v="essay"><i>✍️</i>مقالي</button>
  <button data-v="boss"><i>🐊</i>المعركة</button>
+ <button data-v="board"><i>🏆</i>المتصدرين</button>
 </nav>
 
 <script>
@@ -308,7 +336,7 @@ const TIME=[['1990','اختراع HTML'],['1991','أول موقع إلكترون
 
 let S={xp:0,stars:{},miss:[],ess:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('croc-web2')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){};hud()};
+const save=()=>{try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){};hud();if(window.BRD)BRD.push()};
 const done=()=>Object.values(S.stars).filter(x=>x>0).length;
 const hud=()=>{$('#hXP').textContent=S.xp;$('#hLv').textContent=done()};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -367,8 +395,33 @@ $('#essays').addEventListener('click',e=>{const s=e.target.closest('.show');if(s
 $('#focus').innerHTML=FOCUS.map(f=>`<div class="box"><h3 class="lal" style="font-size:21px;color:var(--gd)"><span class="tag">${f[0]}</span>${f[1]}</h3><p style="margin:6px 0 0">${f[2]}</p></div>`).join('');
 
 let tt;const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;inset-inline:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:30;background:#141414;color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;text-align:center';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)};
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;clearInterval(TM);if(v==='boss'){boss();return}go(v);if(v==='map')map()}));
+// ---- Leaderboard (shared free JSON store; the board heals itself because every player re-sends their best) ----
+const SUBJ='web-design',BURL='https://api.restful-api.dev/objects/ff808181a2289a8e01a2ae0c6cc87fbc';
+if(!S.pid){S.pid=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){}}
+const clean=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
+let remote=null,fetchedAt=0,busy=false,pushT=null;
+async function pull(force){if(!force&&remote&&Date.now()-fetchedAt<30000)return remote;
+ const r=await fetch(BURL,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();remote=(j.data&&typeof j.data==='object')?j.data:{};fetchedAt=Date.now();return remote}
+function rows(d){const b=(d&&d[SUBJ])||{};return Object.entries(b).filter(([k,v])=>Array.isArray(v)&&typeof v[0]==='string'&&v[1]>=0&&v[1]<=20000).map(([k,v])=>({pid:k,name:clean(v[0])||'لاعب',score:Math.trunc(v[1]),lv:Math.trunc(v[2]||0),t:v[3]||0})).sort((a,b)=>b.score-a.score||a.t-b.t)}
+async function sendNow(){if(busy||!S.name)return;busy=true;try{const d=await pull(true);d[SUBJ]=d[SUBJ]||{};const old=d[SUBJ][S.pid];const sc=Math.max(S.xp,old?old[1]:0);
+ d[SUBJ][S.pid]=[S.name,sc,done(),old&&old[1]>=S.xp?old[3]:Date.now()];
+ const r=await fetch(BURL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'croc-board',data:d})});if(r.ok){S.sent=S.xp;S.sentName=S.name;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){};remote=d;fetchedAt=Date.now();rank()}}catch(e){}busy=false}
+window.BRD={push(){if(!S.name||(S.sent===S.xp&&S.sentName===S.name))return;clearTimeout(pushT);pushT=setTimeout(sendNow,4000)}};
+function rank(){if(!remote||!S.name)return;const i=rows(remote).findIndex(x=>x.pid===S.pid);const h=$('#hRank');if(i>=0){h.hidden=false;h.querySelector('span').textContent=i+1}}
+async function board(force){go('board');const L=$('#brd');L.innerHTML='<li><span class="nm">جاري التحميل... 🐊</span></li>';
+ try{const d=await pull(force);const R=rows(d);const me=R.findIndex(x=>x.pid===S.pid);
+  $('#meCard').innerHTML=S.name?`<b style="font-size:18px">${E(S.name)}</b> | ⭐ ${S.xp} نقطة | ${me>=0?`ترتيبك <b>#${me+1}</b> من ${R.length}`:'نتيجتك راح تنضاف بعد أول جولة'}`:'ما كتبت اسمك بعد. <button class="btn g" id="meName" style="margin-top:8px">اكتب اسمك ونافس</button>';
+  const mb=$('#meName');if(mb)mb.onclick=askName;
+  L.innerHTML=R.length?R.slice(0,50).map((x,i)=>`<li class="${x.pid===S.pid?'me':''}"><span class="r">${i+1}</span><span class="nm">${E(x.name)}<small>🏆 ${x.lv}/6 مستويات</small></span><span class="sc">⭐ ${x.score}</span></li>`).join(''):'<li><span class="nm">لسه محد لعب. كون أنت الأول!</span></li>';rank()}
+ catch(e){L.innerHTML='<li><span class="nm">ما كدرنا نجيب اللوحة هسه. تأكد من النت وجرب حدّث.</span></li>'}}
+function askName(){$('#ndIn').value=S.name||'';$('#nameDlg').hidden=false;setTimeout(()=>$('#ndIn').focus(),50)}
+$('#ndOk').onclick=()=>{const n=clean($('#ndIn').value);if(n.length<2){toast('اكتب اسم من حرفين أو أكثر');return}S.name=n;$('#nameDlg').hidden=true;save();sendNow().then(()=>{if($('#v-board').classList.contains('on'))board(true)});toast('أهلاً '+n+'! 🐊')};
+$('#ndSkip').onclick=()=>{$('#nameDlg').hidden=true;S.askedName=1;try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){}};
+$('#ndIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#ndOk').click()});
+$('#brdRef').onclick=()=>board(true);$('#brdName').onclick=askName;$('#hRank').onclick=()=>board();
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;clearInterval(TM);if(v==='boss'){boss();return}if(v==='board'){board();return}go(v);if(v==='map')map()}));
 hud();map();
+if(!S.name&&!S.askedName)askName();else if(S.name){BRD.push();pull().then(rank).catch(()=>{})}
 }
 </script>
 </body>
