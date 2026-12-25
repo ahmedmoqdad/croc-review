@@ -2,286 +2,373 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مراجعة تصميم المواقع</title>
-<meta name="claude:search" content="صفحة مراجعة تفاعلية لمادة تصميم المواقع الالكترونية: شرح المحاضرات التسعة ببطاقات قلّابة، ولعبة اختبار باختيارات وفراغات وصح وخطأ مع نقاط وسلسلة إجابات، وأسئلة مقالية بأجوبة نموذجية. بأسلوب كوميدي أخضر وأصفر مع شخصية تمساح.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="claude:search" content="لعبة مراجعة لمادة تصميم المواقع الالكترونية على الموبايل: خريطة مستويات لكل محاضرة فيها شرح كامل ثم اختبار بقلوب ووقت ونجوم، ومعركة نهائية، ولعبة توصيل المصطلحات، ولعبة ترتيب الخط الزمني، وأسئلة مقالية بأجوبة نموذجية. بأسلوب كوميدي أخضر وأصفر مع شخصية تمساح.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Lalezar&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FFFBEA,#15210f);--card:light-dark(#fff,#1f2e17);--ink:light-dark(#141414,#f3f6ee);--mut:light-dark(#555,#b9c4ad);--g:#2E9E48;--gd:light-dark(#1d6b30,#7fd68f);--y:#FFD23F;--pink:#FF6B8B;--line:light-dark(#141414,#0a0f07);--soft:light-dark(#F4FBE6,#253620)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFBEA,#13200e);--card:light-dark(#fff,#1f2e17);--ink:light-dark(#141414,#f3f6ee);--mut:light-dark(#5a5a5a,#b9c4ad);--g:#2E9E48;--gd:light-dark(#1d6b30,#86dd95);--y:#FFD23F;--pink:#FF6B8B;--line:light-dark(#141414,#050805);--soft:light-dark(#EEF9DD,#26391f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3,.lal{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.15;margin:0}
-button{font:inherit;cursor:pointer}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.lal{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
 .en{direction:ltr;unicode-bidi:isolate;font-weight:700;color:light-dark(#0b5394,#8cc4ff)}
-.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.wrap{max-width:760px;margin:auto;padding:0 14px}
+.btn{border:3px solid var(--line);border-radius:14px;background:var(--y);color:#141414;font-weight:800;padding:10px 16px;min-height:50px;box-shadow:4px 4px 0 var(--line);font-size:17px}
+.btn.alt{background:var(--card);color:var(--ink)}.btn.g{background:var(--g);color:#fff}.btn.full{width:100%}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);padding:14px 16px;margin:0 0 14px}
+.key{background:var(--y);color:#141414;padding:0 4px;border-radius:4px;font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--g);color:#fff;border-bottom:4px solid var(--line);background-image:radial-gradient(rgba(255,255,255,.17) 1.6px,transparent 1.8px);background-size:10px 10px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding:26px 16px 22px;max-width:1100px;margin:auto}
-.hero h1{font-size:clamp(34px,6vw,54px)}.hero h1 span{color:var(--y)}
-.hero p{margin:8px 0 14px;font-weight:700;opacity:.95}
-.stats{display:flex;flex-wrap:wrap;gap:8px}
-.stat{background:#fff;color:#141414;border:3px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 var(--line);padding:4px 12px;font-weight:800}
-.stat b{font-family:Lalezar;font-size:22px;color:var(--g)}
-.croc{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}
-.croc .jaw{transform-origin:150px 120px;animation:chomp 2.4s ease-in-out infinite}
-@keyframes chomp{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-9deg)}}
-.bub{background:var(--y);color:#141414;border:3px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:800;margin-top:12px;box-shadow:4px 4px 0 var(--line)}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.croc{max-width:190px;order:-1}}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
-nav .wrap{display:flex;gap:8px;padding-block:10px;overflow-x:auto}
-nav button{flex:none;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 16px;font-weight:800;min-height:44px;box-shadow:3px 3px 0 var(--line)}
-nav button[aria-selected=true]{background:var(--y);color:#141414}
+.top{background:var(--g);color:#fff;border-bottom:4px solid var(--line);background-image:radial-gradient(rgba(255,255,255,.17) 1.6px,transparent 1.8px);background-size:10px 10px;padding:14px 0 12px;padding-top:calc(14px + env(safe-area-inset-top))}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.top svg{width:62px;flex:none}
+.top h1{font-size:26px}.top h1 span{color:var(--y)}
+.top small{display:block;font-weight:700;opacity:.92;font-size:13px}
+.hud{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+.hud b{background:#fff;color:#141414;border:2.5px solid var(--line);border-radius:20px;padding:0 9px;font-size:14px;white-space:nowrap}
 </style>
-<header>
- <div class="hero">
-  <div>
-   <h1>تمساح المواقع<br><span>راجع، العب، انجح</span></h1>
-   <p>مادة تصميم المواقع الالكترونية | المحاضرات 1 إلى 9 | امتحان السبت 26/12 الساعة 1 الظهر</p>
-   <div class="stats">
-    <div class="stat">نقاطك <b id="sXP">0</b></div>
-    <div class="stat">أفضل سلسلة <b id="sBest">0</b></div>
-    <div class="stat">بطاقات حفظتها <b id="sCards">0</b>/<span id="sCardsT">0</span></div>
-   </div>
-   <div class="bub" id="tip">التمساح يگول: ابدي بـ«الأستاذ ركّز»، بعدين العب الاختبار لحد ما توصل 90٪.</div>
-  </div>
-  <svg class="croc" viewBox="0 0 300 260" aria-hidden="true">
-   <ellipse cx="150" cy="245" rx="110" ry="10" fill="rgba(0,0,0,.25)"/>
-   <path d="M40 200 Q30 130 90 110 L230 110 Q280 115 270 160 L265 200 Q150 235 40 200Z" fill="#3fb85a" stroke="#141414" stroke-width="5"/>
-   <g class="jaw"><path d="M80 120 Q90 60 160 62 L270 80 Q285 92 270 105 L150 118Z" fill="#4fcf6a" stroke="#141414" stroke-width="5"/>
-   <path d="M170 104 l8 12 8-12 8 12 8-12 8 12 8-12" fill="none" stroke="#fff" stroke-width="4"/>
-   <circle cx="125" cy="70" r="20" fill="#fff" stroke="#141414" stroke-width="5"/><circle cx="130" cy="72" r="8" fill="#141414"/>
-   <rect x="100" y="38" width="62" height="14" rx="3" fill="#141414"/><path d="M131 38 L131 20 L165 28Z" fill="#FFD23F" stroke="#141414" stroke-width="3"/></g>
-   <path d="M150 120 l8 -10 8 10 8-10 8 10 8-10 8 10 8 -10 8 10" fill="none" stroke="#fff" stroke-width="4"/>
-   <path d="M70 200 l-6 26 h22 l2-22 M200 205 l2 24 h22 l-4-26" fill="#3fb85a" stroke="#141414" stroke-width="5"/>
-   <rect x="120" y="150" width="70" height="44" rx="6" fill="#fff" stroke="#141414" stroke-width="4"/><text x="155" y="179" text-anchor="middle" font-family="monospace" font-weight="700" font-size="17" fill="#2E9E48">&lt;/&gt;</text>
-  </svg>
- </div>
-</header>
-<nav><div class="wrap" role="tablist">
- <button role="tab" data-v="focus" aria-selected="true">⭐ الأستاذ ركّز</button>
- <button role="tab" data-v="learn">الشرح بالمحاضرات</button>
- <button role="tab" data-v="cards">بطاقات الحفظ</button>
- <button role="tab" data-v="quiz">لعبة الاختبار</button>
- <button role="tab" data-v="essay">الأسئلة المقالية</button>
-</div></nav>
+<header class="top"><div class="wrap">
+ <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M10 80 Q6 50 30 44 L95 44 Q115 46 110 64 L108 80 Q60 96 10 80Z" fill="#3fb85a" stroke="#141414" stroke-width="4"/><path d="M28 48 Q32 18 62 20 L108 28 Q116 34 108 40 L60 48Z" fill="#4fcf6a" stroke="#141414" stroke-width="4"/><circle cx="50" cy="28" r="9" fill="#fff" stroke="#141414" stroke-width="3"/><circle cx="52" cy="29" r="4" fill="#141414"/><path d="M66 44 l4 5 4-5 4 5 4-5 4 5 4-5" fill="none" stroke="#fff" stroke-width="3"/></svg>
+ <div><h1>تمساح <span>المواقع</span></h1><small>تصميم المواقع | امتحان السبت 26/12 | <a href="../" style="color:#fff">كل المواد</a></small></div>
+ <div class="hud"><b>⭐ <span id="hXP">0</span></b><b>🏆 <span id="hLv">0</span>/6</b></div>
+</div></header>
 
 <style>
-main{padding:20px 0 40px}
-section.v{display:none}section.v.on{display:block}
-.box{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--line);padding:12px 16px;margin:0 0 14px}
-.box h3{font-size:22px;color:var(--gd);margin-bottom:4px}
-.tag{display:inline-block;background:var(--pink);color:#fff;border:2.5px solid var(--line);border-radius:8px;padding:0 9px;font-family:Lalezar;font-size:15px;margin-inline-end:6px;transform:rotate(-2deg)}
-.key{background:var(--y);color:#141414;padding:0 4px;border-radius:4px;font-weight:800}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.grid2 .box{margin:0}
-h2.sec{font-size:clamp(26px,4vw,36px);margin:4px 0 14px}
-ul{margin:4px 0;padding-inline-start:20px}li{margin:3px 0}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:2px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}th{background:var(--g);color:#fff}
-.scroll{overflow-x:auto}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--card);border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:8px 2px 10px;font-weight:800;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px}
+.tabs button i{font-style:normal;font-size:22px;line-height:1}
+.tabs button[aria-selected=true]{background:var(--y);color:#141414}
+section.v{display:none;padding:16px 0}section.v.on{display:block}
+h2.sec{font-size:28px;margin:0 0 10px}
+.lead{color:var(--mut);margin:-4px 0 14px;font-weight:700}
 </style>
 <main class="wrap">
 
-<section class="v on" id="v-focus">
- <h2 class="sec">الأستاذ ركّز على هاي، احفظها أول شي</h2>
- <div class="box"><h3><span class="tag">مهم كلش</span>تعريف البرمجة</h3><p><span class="key">البرمجة هي لغة التخاطب بين الإنسان والآلة</span>، وهي مجموعة من التعليمات المكتوبة بلغة يفهمها الكمبيوتر لينفذها بشكل منظم.</p></div>
- <div class="box"><h3><span class="tag">مقالي</span>الفرق بين التصميم والبرمجة</h3><p><span class="key">التصميم</span> يركز على الشكل الخارجي للموقع: الألوان والخطوط والصور وتنظيم المحتوى بشكل جذاب وسهل. أما <span class="key">البرمجة</span> فتركز على ما يحدث وراء الكواليس: الأوامر التي تجعل الموقع يعمل ويتفاعل ويعالج البيانات. التصميم «ما نراه»، والبرمجة «ما يجعله يعمل»، والموقع الناجح يجمع الاثنين.</p></div>
- <div class="grid2">
-  <div class="box"><h3><span class="tag">فراغات</span>مكونات الموقع</h3><ul><li><b>الواجهة الأمامية <span class="en">Front-end</span></b>: اللي نشوفه. <span class="en">HTML</span> للهيكل، <span class="en">CSS</span> للتنسيق، <span class="en">JavaScript</span> للحركة.</li><li><b>الواجهة الخلفية <span class="en">Back-end</span></b>: غير مرئية، لتخزين البيانات ومعالجتها: <span class="en">PHP, Python, Java</span> وقاعدة بيانات <span class="en">MySQL</span>.</li></ul></div>
-  <div class="box"><h3><span class="tag">فراغات</span>مقدمة المحاضرة 2</h3><ul><li>ظهرت فكرة الويب في <span class="key">نهاية القرن العشرين</span>.</li><li>لتبادل المعلومات <span class="key">بسرعة وسهولة</span>.</li><li><span class="key">1990</span> تيم بيرنرز لي يخترع <span class="en">HTML</span>.</li><li><span class="key">6/8/1991</span> أول موقع إلكتروني.</li></ul></div>
- </div>
- <div class="box" style="margin-top:14px"><h3><span class="tag">مهم كلش</span>المحاضرتين 4 و5: المواقع الثابتة</h3>
-  <ul><li>اسمها بالإنكليزي <span class="en">Static Websites</span>، والديناميكية <span class="en">Dynamic Websites</span>.</li>
-  <li><b>خصائصها:</b> نفس المحتوى للجميع، بدون تسجيل دخول أو تخصيص، ما تعتمد لغات خادم، ملفات <span class="en">HTML</span> و<span class="en">CSS</span> فقط.</li>
-  <li><b>مميزاتها:</b> سرعة عالية، تكلفة قليلة، أمان مرتفع، سهلة الإنشاء.</li>
-  <li><b>عيوبها:</b> صعوبة التحديث (يدوي)، ما تناسب المواقع الكبيرة، ما تدعم التفاعل.</li>
-  <li><span class="key">HTML ليست لغة برمجة بل لغة وصفية</span>.</li></ul></div>
- <div class="box"><h3><span class="tag">مهم</span>الثابتة ضد الديناميكية بسطر</h3><p>الثابت <b>سريع ورخيص وآمن بس صعب التحديث</b>. الديناميكي <b>سهل التحديث وتفاعلي بس أبطأ وأغلى ويحتاج خبرة</b>.</p></div>
-</section>
-
-<section class="v" id="v-learn">
- <h2 class="sec">الشرح محاضرة محاضرة</h2>
- <div id="lessons"></div>
-</section>
-
 <style>
-.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.fc{border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line);background:var(--card);min-height:150px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--ink)}
-.fc .q{font-weight:800;font-size:17px}.fc .a{display:none;background:var(--soft);border-radius:10px;padding:8px;font-size:15px}
-.fc.open .a{display:block}.fc.done{border-color:var(--g);background:var(--soft)}
-.fc .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.btn{border:3px solid var(--line);border-radius:10px;background:var(--y);color:#141414;font-weight:800;padding:6px 14px;min-height:44px;box-shadow:3px 3px 0 var(--line)}
-.btn.alt{background:var(--card);color:var(--ink)}.btn.g{background:var(--g);color:#fff}
-.btn:focus-visible,nav button:focus-visible,.opt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.map{display:grid;gap:12px}
+.lvl{display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:12px 14px;text-align:start;width:100%;min-height:84px}
+.lvl .n{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--line);background:var(--y);color:#141414;display:grid;place-items:center;font-family:Lalezar;font-size:20px}
+.lvl b{display:block;font-size:17px;line-height:1.35}.lvl small{color:var(--mut);font-weight:700}
+.lvl .st{margin-inline-start:auto;font-size:18px;white-space:nowrap}
+.lvl.lock{opacity:.5}.lvl.lock .n{background:var(--mut);color:#fff}
+.lvl.done .n{background:var(--g);color:#fff}
+.boss{background:linear-gradient(135deg,#FF6B8B,#FFD23F);color:#141414}
+.prog{height:16px;border:3px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--g);transition:width .4s}
 </style>
-<section class="v" id="v-cards">
- <h2 class="sec">بطاقات الحفظ: اضغط حتى تقلب</h2>
- <p style="margin-top:-6px;color:var(--mut)">اقرا السؤال، جاوب براسك، اقلب. إذا كنت صح اضغط «حفظتها».</p>
- <div class="deck" id="deck"></div>
+<section class="v on" id="v-map">
+ <h2 class="sec">خريطة المستويات</h2>
+ <p class="lead">كل مستوى = شرح المحاضرة كامل + اختبار. خلص المستوى بنجمة وحدة على الأقل حتى يفتح الجاي.</p>
+ <div class="prog"><i id="mapBar"></i></div>
+ <div class="map" id="map"></div>
 </section>
 
 <style>
-.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.pill{background:var(--card);border:3px solid var(--line);border-radius:30px;padding:2px 12px;font-weight:800}
-.bar{height:14px;border:3px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
-.qcard{background:var(--card);border:4px solid var(--line);border-radius:18px;box-shadow:7px 7px 0 var(--line);padding:18px}
+.lesson h3{font-size:22px;color:var(--gd);margin-bottom:6px}
+.lesson ul{margin:4px 0;padding-inline-start:20px}.lesson li{margin:5px 0}
+.lesson table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.lesson th,.lesson td{border:2px solid var(--line);padding:5px 7px;vertical-align:top;text-align:start}.lesson th{background:var(--g);color:#fff}
+.lesson pre{direction:ltr;text-align:left;background:#1e1e1e;color:#e6e6e6;border-radius:10px;padding:10px;font-size:13px;overflow-x:auto;margin:6px 0}
+.croctalk{display:flex;gap:8px;align-items:flex-end;margin:4px 0 12px}.croctalk span{font-size:34px;flex:none}
+.croctalk p{margin:0;background:var(--y);color:#141414;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:800;font-size:15px}
+.sticky{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));padding-top:8px}
+</style>
+<section class="v" id="v-lesson"><div id="lessonBox"></div></section>
+
+<style>
+.qtop{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.hearts{font-size:22px;letter-spacing:2px}
+.pill{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:0 10px;font-weight:800;font-size:15px}
+.timer{height:12px;border:3px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin-bottom:12px}.timer i{display:block;height:100%;background:var(--pink);width:100%}
+.qcard{background:var(--card);border:4px solid var(--line);border-radius:20px;box-shadow:7px 7px 0 var(--line);padding:16px}
 .qcard .kind{font-family:Lalezar;color:var(--pink);font-size:18px}
-.qcard .qt{font-size:20px;font-weight:800;margin:6px 0 14px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
-.opt{border:3px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;font-weight:700;text-align:start;min-height:48px}
-.opt.ok{background:#bff0c8;color:#141414}.opt.no{background:#ffc4cf;color:#141414}
-.fb{margin-top:12px;font-weight:800;min-height:28px}
-.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.res{text-align:center}.res .big{font-family:Lalezar;font-size:64px;color:var(--g);line-height:1}
-.miss{text-align:start;margin-top:12px}.miss div{border-bottom:2px dashed var(--mut);padding:6px 0}
+.qcard .qt{font-size:20px;font-weight:800;margin:4px 0 14px;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;font-weight:800;text-align:start;min-height:56px;font-size:17px}
+.opt.ok{background:#bff0c8;color:#141414;animation:pop .35s}.opt.no{background:#ffc4cf;color:#141414;animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:12px;font-weight:800;font-size:17px;min-height:28px}
+.combo{font-family:Lalezar;color:var(--pink);font-size:22px}
+.end{text-align:center}.end .stars{font-size:52px;letter-spacing:6px}.end .big{font-family:Lalezar;font-size:56px;color:var(--g);line-height:1}
+.miss{text-align:start;margin-top:12px}.miss div{border-bottom:2px dashed var(--mut);padding:8px 0;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 </style>
-<section class="v" id="v-quiz">
- <h2 class="sec">لعبة الاختبار</h2>
- <div class="modes">
-  <button class="btn" data-m="all">كل الأسئلة (<span id="nAll"></span>)</button>
-  <button class="btn alt" data-m="mcq">اختيارات فقط</button>
-  <button class="btn alt" data-m="fill">فراغات فقط</button>
-  <button class="btn alt" data-m="tf">صح وخطأ</button>
-  <button class="btn alt" data-m="miss">أخطائي السابقة</button>
- </div>
- <div id="game"></div>
+<section class="v" id="v-quiz"><div id="quizBox"></div></section>
+
+<style>
+.games{display:grid;gap:12px}
+.gcard{display:block;width:100%;text-align:start;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:14px 16px}
+.gcard b{font-family:Lalezar;font-size:24px;display:block}.gcard small{color:var(--mut);font-weight:700}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:3px solid var(--line);border-radius:14px;background:var(--card);padding:10px;font-weight:800;min-height:64px;font-size:15px;line-height:1.4}
+.tile.sel{background:var(--y);color:#141414}.tile.ok{background:#bff0c8;color:#141414;opacity:.55}.tile.no{background:#ffc4cf;color:#141414}
+.tl{display:grid;gap:10px}
+.ev{display:flex;gap:10px;align-items:center;border:3px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;font-weight:800;text-align:start;min-height:56px;width:100%}
+.ev em{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;background:var(--bg)}
+.ev.ok{background:#bff0c8;color:#141414}.ev.ok em{background:var(--g);color:#fff}
+</style>
+<section class="v" id="v-games">
+ <h2 class="sec">ألعاب المراجعة</h2>
+ <p class="lead">للتسلية والحفظ بنفس الوقت.</p>
+ <div class="games" id="gamesMenu"></div>
+ <div id="gameBox"></div>
 </section>
 
+<style>
+.ess .ans{background:var(--soft);border-inline-start:5px solid var(--g);padding:10px 12px;border-radius:10px;margin-top:10px}
+.ess h3{font-size:19px;color:var(--gd);margin-bottom:8px;line-height:1.45}
+.tag{display:inline-block;background:var(--pink);color:#fff;border:2.5px solid var(--line);border-radius:8px;padding:0 8px;font-family:Lalezar;font-size:15px;margin-inline-end:6px}
+</style>
 <section class="v" id="v-essay">
- <h2 class="sec">الأسئلة المقالية المتوقعة</h2>
- <p style="margin-top:-6px;color:var(--mut)">بالامتحان تجاوب 3 من 4. فكّر بالجواب، اكتبه بورقة، بعدين اكشف الجواب النموذجي.</p>
+ <h2 class="sec">الأسئلة المقالية</h2>
+ <p class="lead">بالامتحان تجاوب 3 من 4. اكتب جوابك بورقة، بعدين اكشف الجواب النموذجي وقيّم نفسك.</p>
  <div id="essays"></div>
+</section>
+
+<section class="v" id="v-focus">
+ <h2 class="sec">⭐ الأستاذ ركّز على هاي</h2>
+ <p class="lead">من ملاحظات الأستاذ. اقراها قبل الامتحان بساعة.</p>
+ <div id="focus"></div>
 </section>
 </main>
 
-<footer style="border-top:3px solid var(--line);padding:14px 0;text-align:center;color:var(--mut);font-weight:700"><a href="../" style="color:inherit">← كل المواد</a> | ملخص التمساح لضمان النجاح | إعداد الطالب: أحمد مقداد</footer>
+<nav class="tabs" role="tablist">
+ <button data-v="map" aria-selected="true"><i>🗺️</i>المستويات</button>
+ <button data-v="focus"><i>⭐</i>ركّز</button>
+ <button data-v="games"><i>🎮</i>ألعاب</button>
+ <button data-v="essay"><i>✍️</i>مقالي</button>
+ <button data-v="boss"><i>🐊</i>المعركة</button>
+</nav>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L=[
- {n:'1',t:'المفاهيم الأساسية وبرمجة المواقع',p:['<b>البرمجة</b>: لغة التخاطب بين الإنسان والآلة، تعليمات مكتوبة بلغة يفهمها الكمبيوتر لينفذها بشكل منظم.','<b>التصميم</b> يركز على الشكل الخارجي (ألوان، خطوط، صور)، و<b>البرمجة</b> على ما يحدث وراء الكواليس.','<b>أهمية برمجة المواقع</b>: ضرورة مو ترف؛ المواقع منصات للتواصل والتعليم والتجارة والإعلام والترفيه، وتفتح فرص عمل.','<b>مكونات الموقع</b>: الواجهة الأمامية <span class="en">Front-end</span> (HTML، CSS، JavaScript) والخلفية <span class="en">Back-end</span> (PHP، Python، Java، MySQL).','<b>كيف يعمل الموقع</b>: المستخدم يكتب URL ← المتصفح يرسل طلب ← الخادم يعالج ← يرجّع الصفحة ← المتصفح يعرضها.']},
- {n:'2',t:'ظهور وتاريخ برمجة المواقع',p:['بنهاية القرن العشرين، مع توسع الحواسيب والشبكات، صارت ثورة رقمية، والعلماء دوروا وسيلة لتبادل المعلومات بسرعة وسهولة فظهرت فكرة الويب.','<b>1990</b>: تيم بيرنرز لي (المنظمة الأوروبية للأبحاث النووية) يبتكر الشبكة العنكبوتية ويخترع HTML.','<b>6/8/1991</b>: أول موقع، نصوص وروابط فقط.','<b>1993</b>: Mosaic أول متصفح رسومي. منتصف التسعينيات: Netscape، والمواقع كلها ثابتة.','<b>1995</b>: JavaScript من Netscape، وPHP على جانب الخادم. نهاية التسعينيات: CSS فصلت التصميم عن المحتوى.','<b>2000–2010</b>: قواعد البيانات وCMS مثل WordPress (2003). <b>2010–2020</b>: HTML5 وCSS3 وReact وAngular وVue. ثم التصميم المتجاوب وPWA.']},
- {n:'3',t:'تصميم المواقع وأنواعها',p:['<b>تصميم المواقع</b>: الجمع بين الفن (الذوق وتناسق الألوان والخطوط) والتقنية (بناء الصفحات وتوافقها مع الأجهزة). الناجح يوازن بين الجمال وسهولة الاستخدام.','<b>تجربة المستخدم</b>: الزائر يرتاح ويلگه اللي يدوره بسهولة. الموقع الجيد بسيط وواضح وسريع.','<b>أنواعه حسب الهدف (7)</b>: الشخصية، التجارية، الإخبارية، التعليمية، الحكومية، الترفيهية، الاجتماعية.','<b>تقنياً</b>: ثابتة (HTML وCSS) وديناميكية (PHP وJavaScript وقواعد بيانات).']},
- {n:'4-5',t:'الثابتة والديناميكية + لغة HTML',p:['<b>Static</b>: HTML وCSS فقط، نفس المحتوى للجميع، تتغير يدوياً. سريعة ورخيصة وآمنة، بس صعبة التحديث وما تتفاعل. مثل المواقع التعريفية والسير الذاتية.','<b>Dynamic</b>: لغات خادم مثل PHP وقواعد بيانات مثل MySQL، محتوى متغير وتسجيل دخول. سهلة التحديث، بس أبطأ وأغلى وتحتاج خبرة. مثل فيسبوك ويوتيوب وأمازون.','<b>HTML</b> = <span class="en">HyperText Markup Language</span>، لغة وصفية مو برمجة، تشتغل بالوسوم Tags.','<b>البنية</b>: DOCTYPE ← html ← head (ما يظهر) ← body (كل اللي يظهر).','<b>أهم الوسوم</b>: h1–h6 العناوين، p الفقرة، a href الرابط، img src/alt الصورة، ol/ul/li القوائم.']},
- {n:'6-7',t:'عناصر التصميم وتكنولوجيا الاتصالات',p:['تصميم المواقع <b>نظام اتصالي متكامل</b> يوجّه إدراك المستخدم وسلوكه.','<b>HTML</b> إطار دلالي، <b>CSS</b> تأثير إدراكي (تواصل غير لفظي)، <b>JavaScript</b> بعد تفاعلي، <b>الوسائط وUI/UX</b> تكثيف وتوجيه.','تكنولوجيا الاتصالات نقلت الإعلام من <b>نموذج البث</b> إلى <b>الشبكات المفتوحة</b>. الإعلام التقليدي يعتمد <b>مركزية الإنتاج</b>.','<b>التساؤلات الستة</b>: من يملك السلطة (حارس البوابة)، المصداقية، دور الصحفي، طبيعة الجمهور، تدفق المعلومات، أخلاقيات النشر.','<b>تحديات التقليدي</b>: فقدان السيطرة على التدفق، تراجع الاحتكار، صعوبة منافسة المنصات. والعلاقة <b>إعادة توزيع للأدوار</b> مو استبدال.']},
- {n:'8-9',t:'مفردات التصميم وعناصر العناوين',p:['<b>مفردات التصميم</b>: إطار مفاهيمي ولغة قائمة بذاتها تنتج المعنى. مثال BBC News: أولويات تحريرية.','<b>الواجهة والتفاعل</b>: Facebook. <b>التفاعل الديناميكي</b>: YouTube. <b>المحتوى والتجربة</b>: Wikipedia (عناوين متسلسلة) وGoogle (البساطة).','<b>العناوين</b> وظيفتها مزدوجة: <b>اختزال المعنى وتوجيه الانتباه</b>، وتبني تسلسلاً هرمياً.','صياغة العنوان تقرر: المستخدم يكمل لو يغادر، فصار أداة تنافسية.']}
+const T=(q,o,a,k='mcq')=>({q,o,a,k});
+const TF=(q,a)=>({q,o:['صح','خطأ'],a:a?0:1,k:'tf'});
+const F=(q,o)=>({q,o,a:0,k:'fill'});
+
+const LV=[
+{n:1,t:'المفاهيم الأساسية وبرمجة المواقع',s:'المحاضرة الأولى',croc:'البرمجة لغة تخاطب بين الإنسان والآلة.. مثل أمي من تتخاطب وياي: أوامر واضحة وتتنفذ بدون نقاش.',
+html:`<h3>ما هي البرمجة؟ ⭐</h3><p><span class="key">البرمجة هي لغة التخاطب بين الإنسان والآلة</span>، وهي مجموعة من التعليمات المكتوبة بلغة يفهمها الكمبيوتر لينفذها بشكل منظم. المواقع مثل فيسبوك وجوجل ويوتيوب ما تشتغل صدفة، بل نتيجة آلاف الأسطر من الأكواد التي تعطي الأوامر للخوادم والمتصفحات.</p>
+<table><tr><th>التصميم</th><th>البرمجة</th></tr><tr><td>يركز على الشكل الخارجي: الألوان والخطوط والصور</td><td>تركز على ما يحدث وراء الكواليس حتى يشتغل الموقع</td></tr></table>
+<h3>أهمية برمجة المواقع</h3><p>تعلمها صار <b>ضرورة مو ترف</b>، لأن عالمنا يعتمد على الإنترنت بشكل شبه كامل. المواقع منصات لـ: التواصل الاجتماعي، التعليم الإلكتروني، التجارة الإلكترونية، الإعلام، والترفيه. وأي شركة أو شخص أو جامعة تريد تقدم خدماتها لازم يكون عندها موقع. والبرمجة تفتح فرص عمل بالشركات التقنية أو العمل الحر أو المشاريع الخاصة.</p>
+<h3>مكونات الموقع الإلكتروني ⭐</h3><table><tr><th>الجزء</th><th>شنو هو</th><th>الأدوات</th></tr><tr><td>الواجهة الأمامية <span class="en">Front-end</span></td><td>اللي نشوفه: النصوص والصور والأزرار والقوائم</td><td><span class="en">HTML</span> الهيكل، <span class="en">CSS</span> الألوان والتنسيق، <span class="en">JavaScript</span> الحركة والتفاعل</td></tr><tr><td>الواجهة الخلفية <span class="en">Back-end</span></td><td>غير مرئي، يتم بيه تخزين البيانات ومعالجتها</td><td>لغات <span class="en">PHP, Python, Java</span> وقواعد بيانات <span class="en">MySQL</span></td></tr></table>
+<h3>كيف يعمل الموقع؟ (الطلب والاستجابة) ⭐</h3><ol><li>المستخدم يكتب العنوان <span class="en">URL</span></li><li>المتصفح يرسل طلب للخادم</li><li>الخادم يستقبل الطلب ويعالجه</li><li>يرجّع الصفحة كاستجابة</li><li>المتصفح يعرضها على الشاشة</li></ol><p>تبين بسيطة، بس بالحقيقة معقدة لأن تتدخل بيها الشبكات والبروتوكولات وأنظمة التخزين.</p>`,
+qs:[F('البرمجة هي لغة التخاطب بين ____ و ____',['الإنسان، الآلة','المصمم، المبرمج','الخادم، المتصفح','المستخدم، الموقع']),
+T('التصميم يركز على:',['الشكل الخارجي: الألوان والخطوط والصور','ما يحدث وراء الكواليس','تخزين البيانات','معالجة الطلبات'],0),
+F('تُبنى الواجهة الأمامية بـ ____ للهيكل و ____ للتنسيق و ____ للحركة',['HTML، CSS، JavaScript','CSS، HTML، PHP','PHP، MySQL، Java','JavaScript، HTML، CSS']),
+F('الواجهة الخلفية ____ يتم فيها تخزين البيانات ومعالجتها',['Back-end','Front-end','Responsive','CMS']),
+T('من لغات الواجهة الخلفية:',['PHP','CSS','HTML','Mosaic'],0),
+T('بعد ما يرسل المتصفح الطلب للخادم:',['الخادم يستقبل الطلب ويعالجه','المستخدم يكتب URL','المتصفح يعرض الصفحة','تنتهي العملية'],0),
+TF('تعلم برمجة المواقع صار ترف مو ضرورة',false),
+T('قاعدة بيانات مذكورة بالمحاضرة:',['MySQL','Mosaic','React','Netscape'],0)]},
+{n:2,t:'ظهور وتاريخ برمجة المواقع',s:'المحاضرة الثانية | احفظ السنوات',croc:'أول موقع بالتاريخ چان بدون صور ولا ألوان.. يعني چان نسخة الاستنساخ مالت الملزمة.',
+html:`<h3>المقدمة ⭐ فراغات</h3><p>في <span class="key">نهاية القرن العشرين</span>، ومع توسع الحواسيب والشبكات، صارت ثورة رقمية. العلماء بالمراكز البحثية كانوا يدورون وسيلة لتبادل المعلومات <span class="key">بسرعة وسهولة</span>، ومن هالحاجة ظهرت فكرة الويب <span class="en">World Wide Web</span>.</p>
+<h3>الخط الزمني ⭐</h3><table><tr><th>السنة</th><th>الحدث</th></tr>
+<tr><td>1990</td><td>تيم بيرنرز لي (المنظمة الأوروبية للأبحاث النووية) يبتكر الشبكة العنكبوتية ويخترع لغة <span class="en">HTML</span></td></tr>
+<tr><td>6/8/1991</td><td>أول موقع إلكتروني: نصوص وروابط فقط، بدون صور أو ألوان</td></tr>
+<tr><td>1993</td><td><span class="en">Mosaic</span> أول متصفح رسومي، يعرض الصور والنصوص سوية</td></tr>
+<tr><td>منتصف التسعينيات</td><td><span class="en">Netscape Navigator</span> الأكثر انتشاراً، وكل المواقع ثابتة <span class="en">Static</span></td></tr>
+<tr><td>1995</td><td>Netscape تطلق <span class="en">JavaScript</span> (حركة وتفاعل)، وظهرت <span class="en">PHP</span> على جانب الخادم <span class="en">Server Side</span></td></tr>
+<tr><td>نهاية التسعينيات</td><td><span class="en">CSS</span> فصلت التصميم عن المحتوى</td></tr>
+<tr><td>2000–2010</td><td>المواقع الديناميكية وقواعد البيانات <span class="en">MySQL, Oracle</span>، وأنظمة إدارة المحتوى <span class="en">CMS</span>: <span class="en">WordPress</span> (2003) و<span class="en">Joomla</span> و<span class="en">Drupal</span>، وأطر <span class="en">ASP.NET, Ruby on Rails, Django</span></td></tr>
+<tr><td>2010–2020</td><td>الويب التفاعلي: <span class="en">HTML5, CSS3</span>، وأطر <span class="en">React, Angular, Vue</span>، والتركيز على <span class="en">UX</span> و<span class="en">UI</span></td></tr>
+<tr><td>عصر الهواتف</td><td>التصميم المتجاوب <span class="en">Responsive</span> يتكيف مع أي شاشة، ثم <span class="en">PWA</span> تمزج مزايا المواقع والتطبيقات</td></tr></table>
+<p><b>الثلاثي الذهبي:</b> <span class="en">HTML + CSS + JavaScript</span> الركائز الأساسية للويب.</p>`,
+qs:[F('ظهرت فكرة الويب في ____ القرن العشرين لتبادل المعلومات ____',['نهاية، بسرعة وسهولة','بداية، بسرية','منتصف، ببطء','نهاية، بتكلفة عالية']),
+F('في عام ____ اخترع تيم بيرنرز لي لغة ____',['1990، HTML','1991، CSS','1995، JavaScript','1993، PHP']),
+T('أول موقع إلكتروني بالتاريخ أُطلق في:',['6/8/1991','1990','1993','1995'],0),
+T('أول متصفح رسومي بالتاريخ:',['Mosaic','Netscape','Chrome','Firefox'],0),
+T('لغة أطلقتها Netscape عام 1995:',['JavaScript','PHP','CSS','Python'],0),
+T('لغة ظهرت 1995 تعمل على جانب الخادم:',['PHP','HTML','CSS','React'],0),
+T('اللغة التي فصلت التصميم عن المحتوى:',['CSS','HTML','MySQL','Django'],0),
+T('ظهر WordPress عام:',['2003','1995','2010','2015'],0),
+TF('أول موقع بالتاريخ چان بيه صور وألوان',false),
+T('التصميم المتجاوب Responsive يعني:',['تكيّف الموقع مع أي شاشة','سرعة التحميل','إضافة الفيديو','ربط قاعدة بيانات'],0),
+T('تقنية تمزج مزايا المواقع والتطبيقات:',['PWA','CMS','CSS3','MySQL'],0)]},
+{n:3,t:'تصميم المواقع وأنواعها',s:'المحاضرة الثالثة',croc:'حيلة الأنواع: «شخص تاجر يقرا أخبار، يتعلم، يراجع الحكومة، يترفه ويحچي ويا الناس».',
+html:`<h3>أهمية التصميم بالإعلام الرقمي</h3><p>تصميم المواقع يمثل <b>الهوية البصرية والفكرية</b> لأي مؤسسة، والموقع نافذة التواصل الأولى بين الجهة والجمهور. التصميم مو بس ألوان وأشكال، بل تخطيط وتنظيم وتنسيق للمحتوى حتى يطلع احترافي وجذاب ويفهمه الزائر بسرعة.</p>
+<h3>مفهوم تصميم المواقع ⭐</h3><p>هو <span class="key">الجمع بين الفن والتقنية</span>:</p><ul><li><b>الفني:</b> الذوق الجمالي وتناسق الألوان والصور والخطوط.</li><li><b>التقني:</b> بناء الصفحات وربطها وتوافقها مع كل الأجهزة.</li></ul><p>التصميم الناجح يوازن بين <b>الجمال والسهولة بالاستخدام</b>.</p>
+<h3>تجربة المستخدم ⭐</h3><p>إن الزائر يرتاح أثناء التصفح ويلگه اللي يدوره بسهولة بدون ارتباك. الموقع الجيد: <b>بسيط بالبناء، واضح بالمحتوى، سريع بالتصفح</b>. والتفاعل مو بس أزرار، بل ترتيب المحتوى وتوزيع المساحات.</p>
+<h3>أنواع المواقع حسب الهدف (7) ⭐</h3><table><tr><th>النوع</th><th>الهدف</th></tr><tr><td>الشخصية</td><td>تعرّف بأصحابها أو تعرض أعمالهم</td></tr><tr><td>التجارية</td><td>بيع المنتجات أو تقديم الخدمات</td></tr><tr><td>الإخبارية</td><td>نشر الأخبار والتقارير</td></tr><tr><td>التعليمية</td><td>تقديم الدروس والمحاضرات</td></tr><tr><td>الحكومية</td><td>تقديم الخدمات العامة إلكترونياً</td></tr><tr><td>الترفيهية</td><td>تقديم محتوى مسلي</td></tr><tr><td>الاجتماعية</td><td>تجمع الناس بشبكات تواصل</td></tr></table>
+<h3>تقنياً</h3><p><b>الثابتة:</b> <span class="en">HTML</span> و<span class="en">CSS</span> وتبقى مثل ما هي. <b>الديناميكية:</b> <span class="en">PHP</span> و<span class="en">JavaScript</span> وقواعد بيانات وتتحدث تلقائياً.</p>`,
+qs:[T('تصميم المواقع هو الجمع بين:',['الفن والتقنية','البرمجة والخادم','الألوان والصور فقط','الإعلام والتجارة'],0),
+T('التصميم الناجح يوازن بين:',['الجمال وسهولة الاستخدام','السرعة والتكلفة','الصور والفيديو','الخادم والمتصفح'],0),
+T('تجربة المستخدم تعني:',['الزائر يرتاح ويلگه اللي يدوره بسهولة','عدد زوار الموقع','سرعة الخادم فقط','ألوان الموقع'],0),
+TF('عدد أنواع المواقع حسب الهدف 7',true),
+T('مواقع هدفها تقديم الخدمات العامة إلكترونياً:',['الحكومية','التجارية','الترفيهية','الشخصية'],0),
+T('مواقع هدفها بيع المنتجات أو تقديم الخدمات:',['التجارية','التعليمية','الإخبارية','الاجتماعية'],0),
+TF('الموقع الجيد بسيط بالبناء، واضح بالمحتوى، سريع بالتصفح',true),
+T('الموقع يمثل للمؤسسة:',['الهوية البصرية والفكرية','قاعدة بياناتها','خادمها','برنامج المونتاج'],0)]},
+{n:4,t:'الثابتة والديناميكية + لغة HTML',s:'المحاضرة الرابعة والخامسة | مهمة كلش',croc:'إذا كتبت إن HTML «لغة برمجة»، التمساح ياكل الدرجة وما يرجعها. حفظها: لغة وصفية.',
+html:`<h3>المواقع الثابتة <span class="en">Static Websites</span> ⭐</h3><p>تنبني بـ <span class="en">HTML</span> و<span class="en">CSS</span> فقط، صفحاتها ما تتغير إلا إذا عدّلها المصمم يدوياً، وكل زائر يشوف نفس المحتوى. السيرفر يرسل الصفحات المحفوظة للمتصفح مباشرة، لا قاعدة بيانات ولا معالجة.</p>
+<h3>المواقع الديناميكية <span class="en">Dynamic Websites</span></h3><p>تتغير محتوياتها تلقائياً حسب المستخدم أو قاعدة البيانات. لغات مثل <span class="en">PHP, Node.js, Python, ASP.NET</span> وقواعد بيانات <span class="en">MySQL, MongoDB</span>.</p>
+<h3>جدول المقارنة ⭐</h3><table><tr><th></th><th>الثابتة</th><th>الديناميكية</th></tr>
+<tr><td><b>الخصائص</b></td><td>نفس المحتوى للجميع، بدون تسجيل دخول، ما تعتمد لغات خادم، HTML وCSS فقط</td><td>محتوى متغيّر، تخصيص للزائر، حسابات وتعليقات، تحتاج خادم</td></tr>
+<tr><td><b>المميزات</b></td><td>سرعة عالية، تكلفة قليلة، أمان مرتفع، سهلة الإنشاء</td><td>سهلة التحديث من لوحة تحكم، تناسب الكبيرة، تفاعلية</td></tr>
+<tr><td><b>العيوب</b></td><td>صعبة التحديث (يدوي)، ما تناسب الكبيرة، ما تتفاعل</td><td>أبطأ شوية، تكلفة أكبر، تحتاج خبرة برمجية</td></tr>
+<tr><td><b>أمثلة</b></td><td>مواقع الشركات التعريفية، «من نحن»، السير الذاتية</td><td>Facebook، Instagram، YouTube، BBC، الجزيرة، Amazon</td></tr></table>
+<h3>لغة HTML ⭐</h3><p>اختصار <span class="en">HyperText Markup Language</span> = لغة ترميز النص الفائق. <span class="key">ليست لغة برمجة بل لغة وصفية</span> تشرح للمتصفح كيف يعرض المحتوى عبر الوسوم <span class="en">Tags</span>.</p>
+<pre>&lt;!DOCTYPE html&gt;  ← إعلان HTML5
+&lt;html&gt;            ← الجذر
+ &lt;head&gt;           ← بيانات لا تظهر (العنوان)
+  &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+ &lt;/head&gt;
+ &lt;body&gt;           ← كل ما يظهر للمستخدم
+  &lt;h1&gt;مرحبا بكم&lt;/h1&gt;
+  &lt;p&gt;فقرة&lt;/p&gt;
+ &lt;/body&gt;
+&lt;/html&gt;</pre>
+<table><tr><th>العنصر</th><th>الوسم</th></tr><tr><td>العناوين</td><td><span class="en">h1 … h6</span></td></tr><tr><td>الفقرة</td><td><span class="en">p</span></td></tr><tr><td>الرابط</td><td><span class="en">a href</span></td></tr><tr><td>الصورة</td><td><span class="en">img src / alt</span></td></tr><tr><td>القوائم</td><td><span class="en">ol</span> مرتبة، <span class="en">ul</span> غير مرتبة، <span class="en">li</span> البند</td></tr></table>`,
+qs:[F('تسمى المواقع الثابتة بالإنكليزية ____',['Static Websites','Dynamic Websites','Smart Websites','Fixed Pages']),
+F('تُبنى المواقع الثابتة بـ ____ و ____ فقط',['HTML و CSS','PHP و MySQL','Python و Java','JavaScript و PHP']),
+T('من مميزات المواقع الثابتة:',['أمان مرتفع','سهولة التحديث','التفاعل المباشر','تسجيل الدخول'],0),
+F('من عيوب الثابتة صعوبة ____ لأن كل تعديل يكون ____',['التحديث، يدوياً','الإنشاء، آلياً','التصفح، بطيئاً','الحماية، مكشوفاً']),
+T('من عيوب المواقع الديناميكية:',['أبطأ قليلاً','لا تتفاعل','محتوى ثابت','بدون خادم'],0),
+T('مثال على موقع ديناميكي:',['YouTube','سيرة ذاتية إلكترونية','صفحة «اتصل بنا»','موقع تعريفي بسيط'],0),
+F('HTML ليست لغة ____ بل لغة ____',['برمجة، وصفية','وصفية، برمجة','تصميم، قواعد بيانات','خادم، متصفح']),
+T('HTML اختصار لـ:',['HyperText Markup Language','High Tech Modern Language','HyperText Making Links','Home Tool Markup Language'],0),
+T('الوسم الذي يحتوي بيانات لا تظهر للمستخدم:',['<head>','<body>','<p>','<h1>'],0),
+T('الخاصية التي تحدد مصدر الصورة:',['src','href','alt','li'],0),
+T('وسم القائمة المرتّبة:',['<ol>','<ul>','<li>','<a>'],0),
+TF('المواقع الثابتة أسرع من الديناميكية',true),
+TF('المواقع الثابتة تكلفة استضافتها عالية',false),
+TF('الموقع الديناميكي يسمح بتسجيل الدخول والتعليقات',true)]},
+{n:5,t:'عناصر التصميم وتكنولوجيا الاتصالات',s:'المحاضرة السادسة والسابعة | سؤال «ناقش» مضمون',croc:'حارس البوابة طلع تقاعد.. وهسه أي واحد عنده موبايل وشحن 20٪ صار وكالة أنباء عاجلة.',
+html:`<h3>الفكرة الرئيسية</h3><p>الموقع ما بقى مجرد منصة عرض، بل <b>فضاء ديناميكي</b> يعكس الاتصال المعاصر القائم على السرعة والتفاعل والتعددية. وتصميم المواقع <span class="key">نظام اتصالي متكامل</span> يوجّه إدراك المستخدم وسلوكه.</p>
+<h3>عناصر لغة تصميم المواقع كأدوات إعلامية ⭐</h3><table><tr><th>العنصر</th><th>دوره الإعلامي</th></tr>
+<tr><td><span class="en">HTML</span></td><td><b>إطار دلالي</b> ينظم قراءة المحتوى للمستخدم ومحركات البحث ويرتب أولوياته</td></tr>
+<tr><td><span class="en">CSS</span></td><td><b>تأثير إدراكي</b>: اللون والخط والمسافة عناصر تواصل غير لفظي</td></tr>
+<tr><td><span class="en">JavaScript</span></td><td><b>بعد تفاعلي</b>: المستخدم من متلقٍ سلبي إلى مشارك</td></tr>
+<tr><td>الوسائط و<span class="en">UI/UX</span></td><td><b>تكثيف</b> الرسالة و<b>توجيه</b> السلوك، فيصير التصفح جزء من الاتصال</td></tr></table>
+<h3>الإعلام والتكنولوجيا</h3><ul><li>التصميم يتحكم بسرعة الوصول للمعلومة ومستوى التفاعل ومدة بقاء المستخدم.</li><li>تكنولوجيا الاتصالات كسرت قيود الزمان والمكان، ونقلت الإعلام من <b>نموذج البث</b> إلى <b>الشبكات المفتوحة</b>.</li><li>الإعلام التقليدي يعتمد <b>مركزية الإنتاج</b>.</li></ul>
+<h3>التساؤلات الستة ⭐</h3><ol><li><b>من يملك السلطة الإعلامية؟</b> تفكك الاحتكار وفقدان حارس البوابة <span class="en">Gatekeeper</span>.</li><li><b>المصداقية والمعايير المهنية:</b> السرعة أم الدقة؟</li><li><b>دور الصحفي:</b> من ناقل إلى محلل ومدقق ومنسق.</li><li><b>طبيعة الجمهور:</b> من متلقٍ إلى مشارك.</li><li><b>التدفق الهائل للمعلومات</b> ودور الإعلام بالتصفية.</li><li><b>أخلاقيات النشر:</b> الأخبار الزائفة، الخصوصية، خطاب الكراهية.</li></ol>
+<h3>تحديات الإعلام التقليدي ⭐</h3><ul><li>فقدان السيطرة على تدفق المعلومات</li><li>تراجع الاحتكار</li><li>صعوبة منافسة المنصات الرقمية</li></ul><p>والعلاقة مع الرقمي <span class="key">إعادة توزيع للأدوار</span> مو استبدال: منظومة هجينة تجمع السرعة (الرقمي) والتحليل (التقليدي).</p>`,
+qs:[T('تصميم المواقع يُفهم كـ:',['نظام اتصالي متكامل','مجرد عرض معلومات','لغة برمجة','قاعدة بيانات'],0),
+T('HTML من الناحية الإعلامية:',['إطار دلالي','تأثير إدراكي','بعد تفاعلي','تكثيف بصري'],0),
+T('تستخدم CSS اللون والخط والمسافة كعناصر:',['تواصل غير لفظي','برمجية','لتخزين البيانات','لفظية'],0),
+T('تحوّل JavaScript المستخدم من متلقٍ سلبي إلى:',['عنصر مشارك','مبرمج','حارس بوابة','مصمم'],0),
+T('الإعلام التقليدي يعتمد على:',['مركزية الإنتاج','مشاركة الجمهور','الشبكات المفتوحة','تعدد المصادر'],0),
+T('نقلت تكنولوجيا الاتصالات الإعلام من نموذج البث إلى:',['الشبكات المفتوحة','الإذاعة','الصحافة الورقية','المؤسسات الكبرى'],0),
+T('عدد التساؤلات التي تطرحها تكنولوجيا الاتصالات:',['6','3','4','7'],0),
+T('دور الصحفي تحول من ناقل للخبر إلى:',['محلل ومدقق ومنسق','مصور فقط','مبرمج','مسوق'],0),
+T('من تحديات الإعلام التقليدي:',['تراجع الاحتكار','زيادة السيطرة على المعلومات','قلة المنافسة','سهولة التحديث'],0),
+TF('العلاقة بين الإعلام الرقمي والتقليدي استبدال كامل',false)]},
+{n:6,t:'مفردات التصميم وعناصر العناوين',s:'المحاضرة الثامنة والتاسعة',croc:'العنوان يقرر تكمل لو تطلع.. مثل رسالة «تعال نحچي شوية» من أبوك، توقف قلبك قبل لا تفتحها.',
+html:`<h3>مفردات تصميم المواقع ⭐</h3><p>تمثل <b>الإطار المفاهيمي</b> اللي تنبني بيه البيئة الرقمية، وما تقتصر على الجانب التقني بل تتحول لأدوات اتصالية تشكّل المعنى وتوجه إدراك المستخدم. مثال <span class="en">BBC News</span>: بنية الصفحة تنظم المحتوى حسب <b>أولويات تحريرية</b>.</p>
+<p>تُفهم كـ <b>لغة قائمة بذاتها</b>، عناصرها تتكامل لتوجيه الإدراك وتنظيم التجربة. والمعادلة: <span class="key">المفردات + العناوين = خطاب إعلامي رقمي موجّه</span>.</p>
+<h3>المفردات الثلاث ⭐</h3><table><tr><th>المفردة</th><th>المثال</th><th>الشرح</th></tr>
+<tr><td>الواجهة والتفاعل</td><td><span class="en">Facebook</span></td><td>عناصر الواجهة نقاط اتصال مباشرة، وأفعال بسيطة تشرك الجمهور</td></tr>
+<tr><td>التفاعل الديناميكي</td><td><span class="en">YouTube</span></td><td>من المشاهدة إلى المشاركة والتأثير بانتشار المحتوى</td></tr>
+<tr><td>المحتوى والتجربة</td><td><span class="en">Wikipedia, Google</span></td><td>ويكيبيديا عناوين متسلسلة تسهّل الفهم، وجوجل البساطة تبني كفاءة الوصول</td></tr></table>
+<h3>العناوين ⭐</h3><ul><li>وظيفة مزدوجة: <span class="key">اختزال المعنى وتوجيه الانتباه</span>.</li><li>تحدد شلون تنقرا المعلومة وتبني <b>تسلسلاً هرمياً</b> ينظم الأفكار.</li><li>صياغتها تقرر: المستخدم <b>يكمل لو يغادر</b>، فصارت أداة تنافسية لجذب الانتباه.</li></ul>
+<h3>الخلاصة</h3><p>تكنولوجيا الاتصالات حوّلت الإعلام من نموذج أحادي إلى نظام تفاعلي مفتوح، والجمهور صار مشارك، ونجاح الموقع مرتبط بالتكامل بين المفردات والعناوين.</p>`,
+qs:[T('الوظيفة المزدوجة للعناوين:',['اختزال المعنى وتوجيه الانتباه','التلوين والتنسيق','التخزين والمعالجة','الربط والتحميل'],0),
+T('موقع ينظم محتواه بعناوين متسلسلة كمثال بالمحاضرة:',['Wikipedia','Facebook','YouTube','Amazon'],0),
+T('Facebook مثال على مفردة:',['الواجهة والتفاعل','التفاعل الديناميكي','المحتوى والتجربة','العناوين'],0),
+T('YouTube مثال على:',['التفاعل الديناميكي','الواجهة والتفاعل','المحتوى والتجربة','الموقع الثابت'],0),
+T('BBC News مثال على تنظيم المحتوى حسب:',['أولويات تحريرية','الألوان','عدد الزوار','الإعلانات'],0),
+T('جوجل مثال على أن ____ تبني كفاءة الوصول للمعلومة:',['البساطة','كثرة الصور','الألوان الكثيرة','الفيديو'],0),
+F('المفردات + ____ = خطاب إعلامي رقمي موجّه',['العناوين','الصور','الإعلانات','الأكواد']),
+TF('صياغة العنوان تأثر على قرار المستخدم بالاستمرار أو المغادرة',true)]}
 ];
-$('#lessons').innerHTML=L.map(l=>`<div class="box"><h3><span class="tag">${l.n}</span>${l.t}</h3><ul>${l.p.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+LV.forEach(l=>l.qs.forEach(q=>q.lv=l.n));
+const ALL=LV.flatMap(l=>l.qs);
 
-const C=[['شنو هي البرمجة؟','لغة التخاطب بين الإنسان والآلة: تعليمات يفهمها الكمبيوتر وينفذها بشكل منظم'],['الفرق بين التصميم والبرمجة؟','التصميم الشكل الخارجي، والبرمجة ما وراء الكواليس'],['أدوات الواجهة الأمامية؟','HTML هيكل، CSS تنسيق، JavaScript حركة'],['شنو الواجهة الخلفية؟','Back-end: الجزء غير المرئي لتخزين البيانات ومعالجتها'],['متى اختُرعت HTML ومن اخترعها؟','1990، تيم بيرنرز لي'],['متى أول موقع؟','6/8/1991، نصوص وروابط فقط'],['أول متصفح رسومي؟','Mosaic عام 1993'],['شنو صار سنة 1995؟','JavaScript من Netscape، وPHP على جانب الخادم'],['شنو فايدة CSS؟','فصلت التصميم عن المحتوى (نهاية التسعينيات)'],['اسم المواقع الثابتة بالإنكليزي؟','Static Websites'],['3 مميزات للمواقع الثابتة؟','سرعة عالية، تكلفة قليلة، أمان مرتفع'],['عيوب المواقع الثابتة؟','صعبة التحديث، ما تناسب الكبيرة، ما تتفاعل'],['هل HTML لغة برمجة؟','لا، لغة وصفية'],['اختصار HTML؟','HyperText Markup Language'],['عدد أنواع المواقع حسب الهدف؟','7: شخصية، تجارية، إخبارية، تعليمية، حكومية، ترفيهية، اجتماعية'],['الوظيفة المزدوجة للعناوين؟','اختزال المعنى وتوجيه الانتباه'],['الإعلام التقليدي يعتمد على؟','مركزية الإنتاج'],['علاقة الرقمي بالتقليدي؟','إعادة توزيع للأدوار مو استبدال']];
+const ES=[['عرّف البرمجة، وبيّن الفرق بين التصميم والبرمجة.','البرمجة لغة التخاطب بين الإنسان والآلة، تعليمات مكتوبة بلغة يفهمها الكمبيوتر لينفذها بشكل منظم. التصميم يركز على الشكل الخارجي (ألوان، خطوط، صور، تنظيم المحتوى)، والبرمجة تركز على ما يحدث وراء الكواليس ليعمل الموقع ويتفاعل ويعالج البيانات. التصميم «ما نراه» والبرمجة «ما يجعله يعمل».'],
+['عدّد مكونات الموقع الإلكتروني مع أدوات كل منها.','1) الواجهة الأمامية Front-end (المرئية): HTML للهيكل، CSS للتنسيق، JavaScript للحركة والتفاعل. 2) الواجهة الخلفية Back-end (غير المرئية) لتخزين البيانات ومعالجتها: PHP وPython وJava وقواعد بيانات مثل MySQL.'],
+['اشرح كيف يعمل الموقع الإلكتروني.','يكتب المستخدم URL، فيرسل المتصفح طلباً للخادم، يستقبله الخادم ويعالجه ثم يعيد الصفحة كاستجابة، فيعرضها المتصفح. عملية معقدة تتدخل فيها الشبكات والبروتوكولات وأنظمة التخزين.'],
+['تحدّث عن مراحل تطور برمجة المواقع.','1990 الشبكة العنكبوتية وHTML، 6/8/1991 أول موقع. 1993 Mosaic ثم Netscape والمواقع ثابتة. 1995 JavaScript وPHP، ثم CSS. 2000–2010 قواعد البيانات وCMS مثل WordPress. 2010–2020 HTML5 وCSS3 وReact وAngular وVue. ثم التصميم المتجاوب وPWA.'],
+['عرّف تصميم المواقع، وما المقصود بتجربة المستخدم؟','الجمع بين الفن (الذوق وتناسق الألوان) والتقنية (بناء الصفحات وتوافقها مع الأجهزة)، والناجح يوازن بين الجمال وسهولة الاستخدام. تجربة المستخدم: أن يرتاح الزائر ويجد ما يبحث عنه بسهولة، فيكون الموقع بسيطاً وواضحاً وسريعاً.'],
+['عدّد أنواع المواقع حسب الهدف.','الشخصية (تعريف وعرض أعمال)، التجارية (بيع وخدمات)، الإخبارية (أخبار وتقارير)، التعليمية (دروس)، الحكومية (خدمات عامة)، الترفيهية (محتوى مسلٍّ)، الاجتماعية (شبكات تواصل).'],
+['قارن بين المواقع الثابتة والديناميكية.','الثابتة Static: HTML وCSS فقط، محتوى واحد يتغير يدوياً، سريعة ورخيصة وآمنة وسهلة الإنشاء، لكنها صعبة التحديث ولا تتفاعل (مواقع الشركات التعريفية). الديناميكية: لغات خادم وقواعد بيانات، محتوى متغير وحسابات وتعليقات، سهلة التحديث ومناسبة للكبيرة، لكنها أبطأ وأغلى وتحتاج خبرة (فيسبوك ويوتيوب).'],
+['عرّف لغة HTML واكتب البنية الأساسية للصفحة.','HyperText Markup Language، لغة وصفية وليست لغة برمجة، تصف هيكل الموقع عبر الوسوم Tags. البنية: DOCTYPE (إعلان HTML5)، html (الجذر)، head (بيانات لا تظهر كعنوان الصفحة)، body (كل ما يظهر للمستخدم).'],
+['اشرح عناصر لغة تصميم المواقع بوصفها أدوات لإنتاج المعنى الإعلامي.','HTML إطار دلالي ينظم القراءة ويرتب الأولويات. CSS وسيلة تأثير إدراكي فاللون والخط والمسافة تواصل غير لفظي. JavaScript بعد تفاعلي يحوّل المستخدم إلى مشارك. الوسائط تكثّف الرسالة، وUI/UX يوجّه السلوك فيصبح التصفح جزءاً من الاتصال.'],
+['ناقش التساؤلات التي تطرحها تكنولوجيا الاتصالات على العمل الإعلامي.','1) من يملك السلطة الإعلامية: تفكك الاحتكار وفقدان حارس البوابة. 2) المصداقية: السرعة أم الدقة. 3) دور الصحفي: محلل ومدقق ومنسق. 4) الجمهور: من متلقٍ إلى مشارك. 5) التدفق الهائل للمعلومات ودور التصفية. 6) أخلاقيات النشر: الأخبار الزائفة والخصوصية وخطاب الكراهية.'],
+['ما التحديات أمام الإعلام التقليدي؟ وما علاقته بالرقمي؟','فقدان السيطرة على تدفق المعلومات، تراجع الاحتكار، صعوبة منافسة المنصات الرقمية. والعلاقة إعادة توزيع للأدوار ضمن منظومة هجينة تجمع السرعة والتحليل، وليست استبدالاً.'],
+['وضّح كيف تتحول مفردات التصميم إلى أدوات اتصالية مع أمثلة.','مفردات التصميم إطار مفاهيمي ولغة قائمة بذاتها تنتج المعنى. BBC News: أولويات تحريرية. Facebook: الواجهة والتفاعل. YouTube: التفاعل الديناميكي. Wikipedia: عناوين متسلسلة. Google: البساطة تبني كفاءة الوصول.'],
+['اشرح وظيفة العناوين وأثرها على سلوك المستخدم.','وظيفة مزدوجة: اختزال المعنى وتوجيه الانتباه، تحدد كيفية القراءة وتبني تسلسلاً هرمياً. صياغتها تقرر استمرار المستخدم أو مغادرته، فأصبحت أداة تنافسية لجذب الانتباه.']];
 
-const Q=[
- ['mcq','أول موقع إلكتروني بالتاريخ أُطلق في:',['1990','6/8/1991','1993','1995'],1],
- ['mcq','مخترع لغة HTML هو:',['تيم بيرنرز لي','بيل غيتس','شركة Netscape','مارك زوكربيرغ'],0],
- ['mcq','أول متصفح رسومي بالتاريخ:',['Netscape','Chrome','Mosaic','Firefox'],2],
- ['mcq','لغة أطلقتها Netscape عام 1995:',['PHP','JavaScript','CSS','Python'],1],
- ['mcq','لغة ظهرت 1995 تعمل على جانب الخادم:',['HTML','CSS','PHP','React'],2],
- ['mcq','اللغة التي فصلت التصميم عن المحتوى:',['CSS','HTML','MySQL','Django'],0],
- ['mcq','ظهر WordPress عام:',['1995','2003','2010','2015'],1],
- ['mcq','HTML اختصار لـ:',['HyperText Markup Language','High Tech Modern Language','HyperText Making Links','Home Tool Markup Language'],0],
- ['mcq','تُعد HTML:',['لغة برمجة','قاعدة بيانات','لغة وصفية','متصفح'],2],
- ['mcq','الوسم الذي يحتوي بيانات لا تظهر للمستخدم:',['<body>','<head>','<p>','<h1>'],1],
- ['mcq','الخاصية التي تحدد مصدر الصورة:',['href','alt','src','li'],2],
- ['mcq','وسم القائمة المرتّبة:',['<ul>','<ol>','<li>','<a>'],1],
- ['mcq','من مميزات المواقع الثابتة:',['سهولة التحديث','التفاعل المباشر','أمان مرتفع','تسجيل الدخول'],2],
- ['mcq','من عيوب المواقع الديناميكية:',['أبطأ قليلاً','لا تتفاعل','محتوى ثابت','بدون خادم'],0],
- ['mcq','مثال على موقع ديناميكي:',['سيرة ذاتية إلكترونية','صفحة «اتصل بنا»','YouTube','موقع تعريفي بسيط'],2],
- ['mcq','التصميم المتجاوب Responsive يعني:',['سرعة التحميل','تكيّف الموقع مع أي شاشة','إضافة الفيديو','ربط قاعدة بيانات'],1],
- ['mcq','تقنية تمزج مزايا المواقع والتطبيقات:',['CMS','PWA','CSS3','MySQL'],1],
- ['mcq','الإعلام التقليدي يعتمد على:',['مشاركة الجمهور','مركزية الإنتاج','الشبكات المفتوحة','تعدد المصادر'],1],
- ['mcq','نقلت تكنولوجيا الاتصالات الإعلام من نموذج البث إلى:',['الإذاعة','الصحافة الورقية','الشبكات المفتوحة','المؤسسات الكبرى'],2],
- ['mcq','تستخدم CSS اللون والخط والمسافة كعناصر:',['تواصل غير لفظي','برمجية','لتخزين البيانات','لفظية'],0],
- ['mcq','تحوّل JavaScript المستخدم من متلقٍ سلبي إلى:',['مبرمج','عنصر مشارك','حارس بوابة','مصمم'],1],
- ['mcq','الوظيفة المزدوجة للعناوين:',['التلوين والتنسيق','اختزال المعنى وتوجيه الانتباه','التخزين والمعالجة','الربط والتحميل'],1],
- ['mcq','موقع ينظم محتواه بعناوين متسلسلة كمثال بالمحاضرة:',['Facebook','YouTube','Wikipedia','Amazon'],2],
- ['mcq','العلاقة بين الإعلام الرقمي والتقليدي:',['استبدال كامل','إعادة توزيع للأدوار','لا علاقة','صراع ينتهي بالتقليدي'],1],
- ['fill','البرمجة هي لغة التخاطب بين ____ و ____',['الإنسان، الآلة','المصمم، المبرمج','الخادم، المتصفح','المستخدم، الموقع'],0],
- ['fill','تُبنى الواجهة الأمامية بـ ____ للهيكل و ____ للتنسيق و ____ للحركة',['HTML، CSS، JavaScript','CSS، HTML، PHP','PHP، MySQL، Java','JavaScript، HTML، CSS'],0],
- ['fill','الواجهة الخلفية ____ يتم فيها تخزين البيانات ومعالجتها',['Back-end','Front-end','Responsive','CMS'],0],
- ['fill','ظهرت فكرة الويب في ____ القرن العشرين لتبادل المعلومات ____',['نهاية، بسرعة وسهولة','بداية، بسرية','منتصف، ببطء','نهاية، بتكلفة عالية'],0],
- ['fill','في عام ____ اخترع تيم بيرنرز لي لغة ____',['1990، HTML','1991، CSS','1995، JavaScript','1993، PHP'],0],
- ['fill','تسمى المواقع الثابتة بالإنكليزية ____',['Static Websites','Dynamic Websites','Smart Websites','Fixed Pages'],0],
- ['fill','تُبنى المواقع الثابتة بـ ____ و ____ فقط',['HTML و CSS','PHP و MySQL','Python و Java','JavaScript و PHP'],0],
- ['fill','من عيوب الثابتة صعوبة ____ لأن كل تعديل يكون ____',['التحديث، يدوياً','الإنشاء، آلياً','التصفح، بطيئاً','الحماية، مكشوفاً'],0],
- ['fill','HTML ليست لغة ____ بل لغة ____',['برمجة، وصفية','وصفية، برمجة','تصميم، قواعد بيانات','خادم، متصفح'],0],
- ['fill','تعتمد المواقع الديناميكية على لغات خادم مثل ____ وعلى ____',['PHP، قواعد البيانات','CSS، الصور','HTML، الروابط','Mosaic، المتصفح'],0],
- ['tf','المواقع الثابتة أسرع من الديناميكية',['صح','خطأ'],0],
- ['tf','HTML لغة برمجة',['صح','خطأ'],1],
- ['tf','أول موقع بالتاريخ چان بيه صور وألوان',['صح','خطأ'],1],
- ['tf','الموقع الديناميكي يسمح بتسجيل الدخول والتعليقات',['صح','خطأ'],0],
- ['tf','وسم <body> يحتوي كل اللي يظهر للمستخدم',['صح','خطأ'],0],
- ['tf','المواقع الثابتة تكلفة استضافتها عالية',['صح','خطأ'],1],
- ['tf','عدد أنواع المواقع حسب الهدف 7',['صح','خطأ'],0],
- ['tf','العلاقة بين الإعلام الرقمي والتقليدي استبدال كامل',['صح','خطأ'],1]
-].map((q,i)=>({id:i,k:q[0],t:q[1],o:q[2],a:q[3]}));
+const FOCUS=[['مهم كلش','تعريف البرمجة','<span class="key">لغة التخاطب بين الإنسان والآلة</span>، تعليمات مكتوبة بلغة يفهمها الكمبيوتر لينفذها بشكل منظم.'],
+['مقالي','الفرق بين التصميم والبرمجة','التصميم الشكل الخارجي (ألوان، خطوط، صور)، والبرمجة ما وراء الكواليس حتى يشتغل الموقع. الموقع الناجح يجمع الاثنين.'],
+['فراغات','مكونات الموقع','الأمامية <span class="en">Front-end</span>: HTML وCSS وJavaScript. الخلفية <span class="en">Back-end</span>: تخزين ومعالجة البيانات بـ PHP وPython وJava وMySQL.'],
+['فراغات','مقدمة المحاضرة 2','<span class="key">نهاية القرن العشرين</span>، تبادل المعلومات <span class="key">بسرعة وسهولة</span>، <span class="key">1990</span> HTML، <span class="key">6/8/1991</span> أول موقع.'],
+['مهم كلش','المحاضرتين 4 و5','<span class="en">Static Websites</span>. خصائصها: نفس المحتوى، بدون دخول، HTML وCSS فقط. مميزاتها: سرعة، تكلفة قليلة، أمان. عيوبها: صعبة التحديث، ما تتفاعل. و<span class="key">HTML لغة وصفية مو برمجة</span>.'],
+['مهم','الثابتة ضد الديناميكية','الثابت سريع ورخيص وآمن بس صعب التحديث. الديناميكي سهل التحديث وتفاعلي بس أبطأ وأغلى ويحتاج خبرة.']];
 
-const ES=[
- ['عرّف البرمجة، وبيّن الفرق بين التصميم والبرمجة.','البرمجة لغة التخاطب بين الإنسان والآلة، تعليمات مكتوبة بلغة يفهمها الكمبيوتر لينفذها بشكل منظم. التصميم يركز على الشكل الخارجي (ألوان، خطوط، صور)، والبرمجة تركز على ما يحدث وراء الكواليس ليعمل الموقع.'],
- ['عدّد مكونات الموقع الإلكتروني مع أدوات كل منها.','1) الواجهة الأمامية (المرئية): HTML للهيكل، CSS للتنسيق، JavaScript للحركة والتفاعل. 2) الواجهة الخلفية (غير المرئية) لتخزين البيانات ومعالجتها: PHP وPython وJava، وقواعد بيانات مثل MySQL.'],
- ['اشرح كيف يعمل الموقع الإلكتروني.','يكتب المستخدم URL، فيرسل المتصفح طلباً للخادم، يستقبله الخادم ويعالجه ثم يعيد الصفحة كاستجابة، فيعرضها المتصفح. وهي عملية معقدة تتدخل فيها الشبكات والبروتوكولات وأنظمة التخزين.'],
- ['تحدّث عن مراحل تطور برمجة المواقع.','1990 الشبكة العنكبوتية وHTML، 1991 أول موقع. 1993 Mosaic ثم Netscape والمواقع ثابتة. 1995 JavaScript وPHP، ثم CSS. 2000–2010 قواعد البيانات وCMS مثل WordPress. 2010–2020 HTML5 وCSS3 وReact وAngular وVue. ثم التصميم المتجاوب وPWA.'],
- ['عرّف تصميم المواقع، وما المقصود بتجربة المستخدم؟','الجمع بين الفن والتقنية، والناجح يوازن بين الجمال وسهولة الاستخدام. تجربة المستخدم: أن يرتاح الزائر ويجد ما يبحث عنه بسهولة، فيكون الموقع بسيطاً وواضحاً وسريعاً.'],
- ['قارن بين المواقع الثابتة والديناميكية.','الثابتة: HTML وCSS فقط، محتوى واحد يتغير يدوياً، سريعة ورخيصة وآمنة، لكنها صعبة التحديث ولا تتفاعل. الديناميكية: لغات خادم وقواعد بيانات، محتوى متغير وحسابات وتعليقات، سهلة التحديث ومناسبة للكبيرة، لكنها أبطأ وأغلى وتحتاج خبرة.'],
- ['عرّف لغة HTML واكتب البنية الأساسية للصفحة.','HyperText Markup Language، لغة وصفية وليست برمجة، تصف هيكل الموقع عبر الوسوم. البنية: DOCTYPE (إعلان HTML5)، html (الجذر)، head (بيانات لا تظهر)، body (كل ما يظهر).'],
- ['اشرح عناصر لغة تصميم المواقع بوصفها أدوات لإنتاج المعنى الإعلامي.','HTML إطار دلالي ينظم القراءة ويرتب الأولويات. CSS تأثير إدراكي وتواصل غير لفظي. JavaScript بعد تفاعلي يحوّل المستخدم لمشارك. الوسائط تكثّف الرسالة، وUI/UX يوجّه السلوك.'],
- ['ناقش التساؤلات التي تطرحها تكنولوجيا الاتصالات على الإعلام.','1) السلطة الإعلامية وفقدان حارس البوابة. 2) المصداقية: السرعة أم الدقة. 3) دور الصحفي: محلل ومدقق. 4) الجمهور مشارك. 5) تدفق المعلومات ودور التصفية. 6) أخلاقيات النشر: الزائف والخصوصية والكراهية.'],
- ['ما وظيفة العناوين وأثرها على سلوك المستخدم؟','وظيفة مزدوجة: اختزال المعنى وتوجيه الانتباه، وتبني تسلسلاً هرمياً. صياغتها تقرر بقاء المستخدم أو مغادرته، فصارت أداة تنافسية لجذب الانتباه.']
-];
+const PAIRS=[['Front-end','الواجهة الأمامية'],['Back-end','الواجهة الخلفية'],['Static Websites','المواقع الثابتة'],['Dynamic Websites','المواقع الديناميكية'],['Gatekeeper','حارس البوابة'],['Responsive Design','التصميم المتجاوب'],['CMS','نظام إدارة المحتوى'],['Tags','الوسوم'],['URL','عنوان الموقع'],['UX','تجربة المستخدم'],['Server Side','جانب الخادم'],['World Wide Web','الشبكة العنكبوتية العالمية']];
+const TIME=[['1990','اختراع HTML'],['1991','أول موقع إلكتروني'],['1993','Mosaic أول متصفح رسومي'],['1995','JavaScript و PHP'],['نهاية التسعينيات','ظهور CSS'],['2003','WordPress'],['2010–2020','HTML5 و React'],['عصر الهواتف','التصميم المتجاوب و PWA']];
 
-let S={xp:0,best:0,known:[],miss:[]};
-try{S=Object.assign(S,JSON.parse(localStorage.getItem('croc-web')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('croc-web',JSON.stringify(S))}catch(e){};stats()};
-const stats=()=>{$('#sXP').textContent=S.xp;$('#sBest').textContent=S.best;$('#sCards').textContent=S.known.length;$('#sCardsT').textContent=C.length};
-
-const deck=()=>{$('#deck').innerHTML=C.map((c,i)=>`<div class="fc ${S.known.includes(i)?'done':''}" data-i="${i}"><div class="q">${E(c[0])}</div><div class="a">${E(c[1])}</div><div class="row"><button class="btn alt flip">اقلب</button><button class="btn g got">حفظتها</button></div></div>`).join('')};
-$('#deck').addEventListener('click',e=>{const f=e.target.closest('.fc');if(!f)return;const i=+f.dataset.i;
- if(e.target.classList.contains('got')){if(!S.known.includes(i)){S.known.push(i);S.xp+=2}else S.known=S.known.filter(x=>x!==i);save();deck();return}
- f.classList.toggle('open')});
-
-$('#essays').innerHTML=ES.map((q,i)=>`<div class="box"><h3><span class="tag">س${i+1}</span>${E(q[0])}</h3><button class="btn alt show" data-i="${i}">اكشف الجواب النموذجي</button><p class="ans" hidden style="background:var(--soft);border-inline-start:5px solid var(--g);padding:8px 12px;border-radius:8px;margin-top:10px">${E(q[1])}</p></div>`).join('');
-$('#essays').addEventListener('click',e=>{if(!e.target.classList.contains('show'))return;const p=e.target.nextElementSibling;p.hidden=!p.hidden;e.target.textContent=p.hidden?'اكشف الجواب النموذجي':'خفي الجواب'});
-
-const tips=['التمساح يگول: HTML لغة وصفية. إذا كتبت «برمجة» التمساح ياكل الدرجة.','التمساح يگول: 1990 HTML، 1991 أول موقع. لا تخربطهم.','التمساح يگول: الثابت سريع ورخيص وآمن، بس تحديثه يدوي.','التمساح يگول: العناوين = اختزال المعنى + توجيه الانتباه.'];
-let G=null;
+let S={xp:0,stars:{},miss:[],ess:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('croc-web2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('croc-web2',JSON.stringify(S))}catch(e){};hud()};
+const done=()=>Object.values(S.stars).filter(x=>x>0).length;
+const hud=()=>{$('#hXP').textContent=S.xp;$('#hLv').textContent=done()};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const kindName={mcq:'اختيار من متعدد',fill:'املأ الفراغ',tf:'صح أو خطأ'};
-function start(m){let pool=m==='all'?Q:m==='miss'?Q.filter(q=>S.miss.includes(q.id)):Q.filter(q=>q.k===m);
- if(!pool.length){$('#game').innerHTML='<div class="box">ماكو أخطاء سابقة، عاشت إيدك. العب «كل الأسئلة».</div>';return}
- G={list:shuffle(pool).map(q=>({id:q.id,o:q.k==='tf'?[0,1]:shuffle(q.o.map((_,i)=>i))})),i:0,score:0,streak:0,wrong:[],done:false,ans:null};render()}
-function render(){const g=G;if(!g)return;
- if(g.i>=g.list.length){const pct=Math.round(g.score*100/g.list.length);
-  $('#game').innerHTML=`<div class="qcard res"><div class="big">${pct}٪</div><p style="font-weight:800">${g.score} من ${g.list.length} صح</p><p>${pct>=90?'تمساح أصلي! جاهز للامتحان.':pct>=70?'زين، بس راجع أخطائك وارجع.':'ارجع للشرح وبطاقات الحفظ، وبعدين جرب مرة لخ.'}</p>${g.wrong.length?`<div class="miss"><b>أخطائك:</b>${g.wrong.map(id=>{const q=Q[id];return `<div>${E(q.t)}<br><span class="key">${E(q.o[q.a])}</span></div>`}).join('')}</div>`:''}<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" data-m="all">العب مرة ثانية</button>${g.wrong.length?'<button class="btn alt" data-m="miss">أعيد أخطائي بس</button>':''}</div></div>`;return}
- const it=g.list[g.i],q=Q[it.id];
- $('#game').innerHTML=`<div class="qhead"><span class="pill">سؤال ${g.i+1}/${g.list.length}</span><span class="pill">صح: ${g.score}</span><span class="pill">🔥 سلسلة: ${g.streak}</span></div><div class="bar"><i style="width:${g.i*100/g.list.length}%"></i></div>
- <div class="qcard"><div class="kind">${kindName[q.k]}</div><div class="qt">${E(q.t)}</div><div class="opts">${it.o.map(oi=>`<button class="opt" data-o="${oi}" ${g.ans!==null?'disabled':''}>${E(q.o[oi])}</button>`).join('')}</div><div class="fb" id="fb"></div>${g.ans!==null?'<button class="btn g" id="next" style="margin-top:8px">التالي ←</button>':''}</div>`;
- if(g.ans!==null)mark(q,g.ans)}
-function mark(q,oi){$$('.opt').forEach(b=>{const v=+b.dataset.o;if(v===q.a)b.classList.add('ok');else if(v===oi)b.classList.add('no')});
- $('#fb').textContent=oi===q.a?['صح! التمساح فخور بيك','عاش! كمل','بطل!'][Math.random()*3|0]:'غلط. الجواب: '+q.o[q.a]}
-$('#game').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){start(m.dataset.m);return}
- if(e.target.id==='next'){G.i++;G.ans=null;render();snap();return}
- const b=e.target.closest('.opt');if(!b||G.ans!==null)return;const it=G.list[G.i],q=Q[it.id],oi=+b.dataset.o;G.ans=oi;
- if(oi===q.a){G.score++;G.streak++;S.xp+=5+Math.min(G.streak,5);S.best=Math.max(S.best,G.streak);S.miss=S.miss.filter(x=>x!==q.id)}
- else{G.streak=0;G.wrong.push(q.id);if(!S.miss.includes(q.id))S.miss.push(q.id)}
- save();render();snap()});
-$$('.modes [data-m]').forEach(b=>b.addEventListener('click',()=>{$$('.modes .btn').forEach(x=>x.classList.add('alt'));b.classList.remove('alt');start(b.dataset.m)}));
-$('#nAll').textContent=Q.length;
+const go=v=>{$$('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v||(v==='quiz'&&b.dataset.v===(Q&&Q.boss?'boss':'map'))||(v==='lesson'&&b.dataset.v==='map')));scrollTo(0,0)};
 
-const show=v=>{$$('nav [data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$$('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);$('#tip').textContent=tips[Math.random()*tips.length|0]};
-$$('nav [data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['focus','learn','cards','quiz','essay'].includes(v))show(v)});
+function map(){const d=done();$('#mapBar').style.width=(d*100/6)+'%';
+ $('#map').innerHTML=LV.map((l,i)=>{const st=S.stars[l.n]||0,lock=i>0&&!(S.stars[LV[i-1].n]>0);return `<button class="lvl ${lock?'lock':''} ${st?'done':''}" data-l="${i}" ${lock?'aria-disabled="true"':''}><span class="n">${lock?'🔒':l.n}</span><span><b>${l.t}</b><small>${l.s} | ${l.qs.length} سؤال</small></span><span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></button>`}).join('')+
+ `<button class="lvl boss" data-boss="1"><span class="n">🐊</span><span><b>المعركة النهائية ضد التمساح</b><small>20 سؤال من كل المادة | 3 قلوب | 15 ثانية</small></span><span class="st">${S.boss?'🏆 '+S.boss+'٪':''}</span></button>`}
+$('#map').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(!b)return;if(b.dataset.boss){boss();return}if(b.classList.contains('lock')){toast('خلص المستوى الي قبله أول');return}lesson(+b.dataset.l)});
 
-const snap=()=>{window.claude?.hot?.snapshot(()=>({G,view:location.hash.slice(1)}))};
-const boot=d=>{deck();stats();if(d&&d.G){G=d.G;render()}else start('all');const v=(d&&d.view)||location.hash.slice(1);if(['focus','learn','cards','quiz','essay'].includes(v))show(v)};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
-snap();
+function lesson(i){const l=LV[i];$('#lessonBox').innerHTML=`<button class="btn alt" id="back">→ الخريطة</button><h2 class="sec" style="margin-top:12px">${l.n}. ${l.t}</h2><p class="lead">${l.s}</p><div class="croctalk"><span>🐊</span><p>${l.croc}</p></div><div class="box lesson">${l.html}</div><div class="sticky"><button class="btn g full" id="startQ">قريت، ابدأ اختبار المستوى ←</button></div>`;
+ $('#back').onclick=()=>{go('map');map()};$('#startQ').onclick=()=>quiz(l.qs,{lv:l.n,title:'المستوى '+l.n,time:25,hearts:3});go('lesson')}
+
+let Q=null,TM=null;
+const kind={mcq:'اختيار من متعدد',fill:'املأ الفراغ',tf:'صح أو خطأ'};
+function quiz(list,o){Q=Object.assign({list:shuffle(list).map(q=>({q,ord:q.k==='tf'?[0,1]:shuffle(q.o.map((_,i)=>i))})),i:0,ok:0,combo:0,wrong:[],ans:null,hp:o.hearts},o);go('quiz');qrender()}
+function boss(){quiz(shuffle(ALL).slice(0,20),{boss:true,title:'المعركة النهائية',time:15,hearts:3})}
+function qrender(){clearInterval(TM);const g=Q;
+ if(g.i>=g.list.length||g.hp<=0)return qend();
+ const it=g.list[g.i],q=it.q;
+ $('#quizBox').innerHTML=`<div class="qtop"><span class="pill">${g.title}</span><span class="pill">${g.i+1}/${g.list.length}</span><span class="hearts" aria-label="القلوب">${'❤️'.repeat(g.hp)}${'🖤'.repeat(g.hearts-g.hp)}</span>${g.combo>1?`<span class="combo">كومبو ×${g.combo}</span>`:''}</div><div class="timer"><i id="tbar"></i></div>
+ <div class="qcard"><div class="kind">${kind[q.k]}</div><div class="qt">${E(q.q)}</div><div class="opts">${it.ord.map(oi=>`<button class="opt" data-o="${oi}">${E(q.o[oi])}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+ let left=g.time*10;TM=setInterval(()=>{left--;const b=$('#tbar');if(b)b.style.width=(left*10/g.time)+'%';if(left<=0){clearInterval(TM);answer(-1)}},100)}
+function answer(oi){const g=Q;if(g.ans!==null)return;clearInterval(TM);g.ans=oi;const q=g.list[g.i].q,good=oi===q.a;
+ $$('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===q.a)b.classList.add('ok');else if(v===oi)b.classList.add('no')});
+ if(good){g.ok++;g.combo++;S.xp+=5+Math.min(g.combo,5)*2;S.miss=S.miss.filter(x=>x!==ALL.indexOf(q));$('#fb').textContent=g.combo>=3?'🔥 نار! كومبو '+g.combo:['صح! التمساح فخور بيك','عاش! كمل','بطل!'][Math.random()*3|0]}
+ else{g.combo=0;g.hp--;g.wrong.push(q);const id=ALL.indexOf(q);if(!S.miss.includes(id))S.miss.push(id);$('#fb').textContent=(oi<0?'⏰ خلص الوقت! ':'غلط. ')+'الجواب: '+q.o[q.a]}
+ save();const nx=document.createElement('button');nx.className='btn g full';nx.style.marginTop='12px';nx.textContent=g.hp<=0?'شوف النتيجة':'التالي ←';nx.onclick=()=>{g.i++;g.ans=null;qrender()};$('.qcard').appendChild(nx);nx.focus({preventScroll:true})}
+$('#quizBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.o)});
+function qend(){clearInterval(TM);const g=Q,n=g.list.length,pct=Math.round(g.ok*100/n),dead=g.hp<=0;
+ let st=dead?0:pct>=90?3:pct>=70?2:pct>=50?1:0;
+ if(g.lv){S.stars[g.lv]=Math.max(S.stars[g.lv]||0,st)}if(g.boss&&!dead)S.boss=Math.max(S.boss||0,pct);
+ S.xp+=st*10;save();
+ const msg=dead?'خلصت القلوب! التمساح أكلك 🐊 ارجع اقرا الشرح وجرب مرة لخ.':st===3?'تمساح أصلي! جاهز للامتحان 🏆':st===2?'زين! راجع أخطائك وارجع على 3 نجوم.':st===1?'نجحت بالمستوى، بس تحتاج مراجعة.':'ما عبرت. اقرا الشرح مرة ثانية.';
+ $('#quizBox').innerHTML=`<div class="qcard end"><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="big">${pct}٪</div><p style="font-weight:800">${g.ok} صح من ${dead?g.i+1:n}</p><p>${msg}</p>${g.wrong.length?`<div class="miss"><b>راجع هذول:</b>${g.wrong.map(q=>`<div>${E(q.q)}<br><span class="key">${E(q.o[q.a])}</span></div>`).join('')}</div>`:''}<div class="row"><button class="btn" id="again">أعيد</button><button class="btn alt" id="toMap">الخريطة</button></div></div>`;
+ $('#again').onclick=()=>g.boss?boss():quiz(g.list.map(x=>x.q),{lv:g.lv,title:g.title,time:g.time,hearts:g.hearts});$('#toMap').onclick=()=>{go('map');map()}}
+
+const G=[['🔗 وصّل المصطلح بمعناه','6 مصطلحات إنكليزية وياها معانيها. وصّل كل وحدة بالصح.','pairs'],['📅 رتّب الخط الزمني','اضغط الأحداث بالترتيب من الأقدم للأحدث.','time'],['⚡ تحدي السرعة','كل أسئلة المادة، 8 ثواني للسؤال، قلب واحد بس!','speed'],['🔁 أخطائي','أعيد الأسئلة الي غلطت بيها قبل.','miss']];
+$('#gamesMenu').innerHTML=G.map(g=>`<button class="gcard" data-g="${g[2]}"><b>${g[0]}</b><small>${g[1]}</small></button>`).join('');
+$('#gamesMenu').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;
+ if(k==='pairs')pairs();else if(k==='time')timeline();else if(k==='speed')quiz(ALL,{title:'تحدي السرعة',time:8,hearts:1});else{const l=S.miss.map(i=>ALL[i]).filter(Boolean);if(!l.length){toast('ماكو أخطاء، عاشت إيدك!');return}quiz(l,{title:'أخطائي',time:25,hearts:5})}});
+function pairs(){const set=shuffle(PAIRS).slice(0,6);let L=shuffle(set.map((p,i)=>({t:p[0],i}))),R=shuffle(set.map((p,i)=>({t:p[1],i}))),sel=null,got=0,miss=0;
+ const draw=()=>{$('#gameBox').innerHTML=`<div class="box" style="margin-top:14px"><h3 class="lal" style="font-size:22px">وصّل: ${got}/6 | أخطاء: ${miss}</h3><div class="pairs" style="margin-top:10px"><div style="display:grid;gap:10px">${L.map(x=>`<button class="tile en" data-s="L" data-i="${x.i}" style="direction:ltr">${E(x.t)}</button>`).join('')}</div><div style="display:grid;gap:10px">${R.map(x=>`<button class="tile" data-s="R" data-i="${x.i}">${E(x.t)}</button>`).join('')}</div></div></div>`};
+ draw();$('#gameBox').onclick=e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('ok'))return;
+  if(!sel||sel.dataset.s===t.dataset.s){$$('.tile.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');sel=t;return}
+  if(sel.dataset.i===t.dataset.i){[sel,t].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});got++;S.xp+=3;save();if(got===6){$('#gameBox h3').textContent=`خلصت! ${miss} أخطاء 🎉`;const b=document.createElement('button');b.className='btn full';b.textContent='جولة جديدة';b.style.marginTop='12px';b.onclick=pairs;$('#gameBox .box').appendChild(b)}else $('#gameBox h3').textContent=`وصّل: ${got}/6 | أخطاء: ${miss}`}
+  else{miss++;const a=sel;[a,t].forEach(x=>x.classList.add('no'));setTimeout(()=>[a,t].forEach(x=>x.classList.remove('no','sel')),450);$('#gameBox h3').textContent=`وصّل: ${got}/6 | أخطاء: ${miss}`}
+  sel=null};$('#gameBox').scrollIntoView({behavior:'smooth'})}
+function timeline(){let order=shuffle(TIME.map((t,i)=>i)),next=0,miss=0;
+ const draw=()=>{$('#gameBox').innerHTML=`<div class="box" style="margin-top:14px"><h3 class="lal" style="font-size:22px">${next===TIME.length?`رتبتها كلها! أخطاء: ${miss} 🎉`:`اضغط الحدث رقم ${next+1} | أخطاء: ${miss}`}</h3><div class="tl" style="margin-top:10px">${order.map(i=>`<button class="ev ${i<next?'ok':''}" data-i="${i}"><em>${i<next?i+1:'؟'}</em><span>${E(TIME[i][1])}${i<next?` <span class="key">${E(TIME[i][0])}</span>`:''}</span></button>`).join('')}</div>${next===TIME.length?'<button class="btn full" id="tlAgain" style="margin-top:12px">العب مرة ثانية</button>':''}</div>`;const a=$('#tlAgain');if(a)a.onclick=timeline};
+ draw();$('#gameBox').onclick=e=>{const b=e.target.closest('.ev');if(!b||next===TIME.length)return;const i=+b.dataset.i;if(i===next){next++;S.xp+=2;save()}else{miss++;b.style.animation='shake .35s';setTimeout(()=>b.style.animation='',400);toast('مو هذا، فكّر بالسنة')}draw()};$('#gameBox').scrollIntoView({behavior:'smooth'})}
+
+$('#essays').innerHTML=ES.map((q,i)=>`<div class="box ess"><h3><span class="tag">س${i+1}</span>${E(q[0])}</h3><button class="btn alt full show" data-i="${i}">اكشف الجواب النموذجي</button><div class="ans" hidden><p style="margin:0">${E(q[1])}</p><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn g rate" data-i="${i}" data-r="1">جاوبته صح ✓</button><button class="btn alt rate" data-i="${i}" data-r="0">أحتاج أراجعه</button></div></div><small class="st" style="font-weight:800;color:var(--gd)">${S.ess[i]===1?'✓ حافظه':S.ess[i]===0?'↺ يحتاج مراجعة':''}</small></div>`).join('');
+$('#essays').addEventListener('click',e=>{const s=e.target.closest('.show');if(s){const a=s.nextElementSibling;a.hidden=!a.hidden;s.textContent=a.hidden?'اكشف الجواب النموذجي':'خفي الجواب';return}
+ const r=e.target.closest('.rate');if(r){const i=+r.dataset.i;S.ess[i]=+r.dataset.r;if(S.ess[i])S.xp+=3;save();r.closest('.box').querySelector('.st').textContent=S.ess[i]?'✓ حافظه':'↺ يحتاج مراجعة'}});
+$('#focus').innerHTML=FOCUS.map(f=>`<div class="box"><h3 class="lal" style="font-size:21px;color:var(--gd)"><span class="tag">${f[0]}</span>${f[1]}</h3><p style="margin:6px 0 0">${f[2]}</p></div>`).join('');
+
+let tt;const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;inset-inline:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:30;background:#141414;color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;text-align:center';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)};
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;clearInterval(TM);if(v==='boss'){boss();return}go(v);if(v==='map')map()}));
+hud();map();
 }
 </script>
 </body>
