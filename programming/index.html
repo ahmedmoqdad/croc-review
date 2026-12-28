@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعة أساسيات البرمجة</title>
+<meta name="claude:search" content="لعبة مراجعة لمادة أساسيات البرمجة على الموبايل: 6 مستويات بشرح كامل واختبارات بقلوب ووقت ونجوم، معركة نهائية، توصيل المصطلحات، ترتيب مراحل صناعة اللعبة، أسئلة مقالية ولوحة متصدرين.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFBEA,#13200e);--card:light-dark(#fff,#1f2e17);--ink:light-dark(#141414,#f3f6ee);--mut:light-dark(#5a5a5a,#b9c4ad);--g:#2E9E48;--gd:light-dark(#1d6b30,#86dd95);--y:#FFD23F;--pink:#FF6B8B;--line:light-dark(#141414,#050805);--soft:light-dark(#EEF9DD,#26391f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.lal{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:700;color:light-dark(#0b5394,#8cc4ff)}
+.wrap{max-width:760px;margin:auto;padding:0 14px}
+.btn{border:3px solid var(--line);border-radius:14px;background:var(--y);color:#141414;font-weight:800;padding:10px 16px;min-height:50px;box-shadow:4px 4px 0 var(--line);font-size:17px}
+.btn.alt{background:var(--card);color:var(--ink)}.btn.g{background:var(--g);color:#fff}.btn.full{width:100%}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);padding:14px 16px;margin:0 0 14px}
+.key{background:var(--y);color:#141414;padding:0 4px;border-radius:4px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+pre{background:#141414;color:#e8ffe0;border-radius:10px;padding:10px 12px;font-size:14px;overflow:auto;direction:ltr;text-align:left}code{background:var(--soft);border-radius:5px;padding:0 4px;font-size:.92em;overflow-wrap:anywhere}.lesson p.en{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff;border-bottom:4px solid var(--line);background-image:radial-gradient(rgba(255,255,255,.17) 1.6px,transparent 1.8px);background-size:10px 10px;padding:14px 0 12px;padding-top:calc(14px + env(safe-area-inset-top))}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.top svg{width:62px;flex:none}
+.top h1{font-size:26px}.top h1 span{color:var(--y)}
+.top small{display:block;font-weight:700;opacity:.92;font-size:13px}
+.hud{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+.hud b{background:#fff;color:#141414;border:2.5px solid var(--line);border-radius:20px;padding:0 9px;font-size:14px;white-space:nowrap}
+</style>
+<header class="top"><div class="wrap">
+ <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M14 80 Q14 60 36 62 L70 64 Q90 66 90 50 Q90 34 70 34 L50 34" fill="none" stroke="#141414" stroke-width="20" stroke-linecap="round"/><path d="M14 80 Q14 60 36 62 L70 64 Q90 66 90 50 Q90 34 70 34 L50 34" fill="none" stroke="#8E44AD" stroke-width="13" stroke-linecap="round"/><ellipse cx="44" cy="30" rx="20" ry="15" fill="#A569BD" stroke="#141414" stroke-width="4"/><circle cx="38" cy="25" r="5" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="37" cy="25" r="2.4" fill="#141414"/><path d="M25 33 L15 34 M15 34 L10 30 M15 34 L10 38" stroke="#E74C3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+ <div><h1>ثعبان <span>البرمجة</span></h1><small>أساسيات البرمجة | امتحان الأربعاء 30/12 | <a href="../" style="color:#fff">كل المواد</a></small></div>
+ <div class="hud"><b>⭐ <span id="hXP">0</span></b><b>🏆 <span id="hLv">0</span>/6</b><b id="hRank" hidden style="cursor:pointer">#<span></span></b></div>
+</div></header>
+
+<style>
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--card);border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:8px 1px 10px;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px}
+.tabs button i{font-style:normal;font-size:22px;line-height:1}
+.tabs button[aria-selected=true]{background:var(--y);color:#141414}
+section.v{display:none;padding:16px 0}section.v.on{display:block}
+h2.sec{font-size:28px;margin:0 0 10px}
+.lead{color:var(--mut);margin:-4px 0 14px;font-weight:700}
+</style>
+<main class="wrap">
+
+<style>
+.map{display:grid;gap:12px}
+.lvl{display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:12px 14px;text-align:start;width:100%;min-height:84px}
+.lvl .n{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--line);background:var(--y);color:#141414;display:grid;place-items:center;font-family:Lalezar;font-size:20px}
+.lvl b{display:block;font-size:17px;line-height:1.35}.lvl small{color:var(--mut);font-weight:700}
+.lvl .st{margin-inline-start:auto;font-size:18px;white-space:nowrap}
+.lvl.lock{opacity:.5}.lvl.lock .n{background:var(--mut);color:#fff}
+.lvl.done .n{background:var(--g);color:#fff}
+.boss{background:linear-gradient(135deg,#FF6B8B,#FFD23F);color:#141414}
+.prog{height:16px;border:3px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--g);transition:width .4s}
+</style>
+<section class="v on" id="v-map">
+ <h2 class="sec">خريطة المستويات</h2>
+ <p class="lead">كل مستوى = شرح المحاضرة كامل + اختبار. خلص المستوى بنجمة وحدة على الأقل حتى يفتح الجاي.</p>
+ <div class="prog"><i id="mapBar"></i></div>
+ <div class="map" id="map"></div>
+</section>
+
+<style>
+.lesson h3{font-size:22px;color:var(--gd);margin-bottom:6px}
+.lesson ul{margin:4px 0;padding-inline-start:20px}.lesson li{margin:5px 0}
+.lesson table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.lesson th,.lesson td{border:2px solid var(--line);padding:5px 7px;vertical-align:top;text-align:start}.lesson th{background:var(--g);color:#fff}
+.lesson pre{direction:ltr;text-align:left;background:#1e1e1e;color:#e6e6e6;border-radius:10px;padding:10px;font-size:13px;overflow-x:auto;margin:6px 0}
+.croctalk{display:flex;gap:8px;align-items:flex-end;margin:4px 0 12px}.croctalk span{font-size:34px;flex:none}
+.croctalk p{margin:0;background:var(--y);color:#141414;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:800;font-size:15px}
+.sticky{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));padding-top:8px}
+</style>
+<section class="v" id="v-lesson"><div id="lessonBox"></div></section>
+
+<style>
+.qtop{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.hearts{font-size:22px;letter-spacing:2px}
+.pill{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:0 10px;font-weight:800;font-size:15px}
+.timer{height:12px;border:3px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin-bottom:12px}.timer i{display:block;height:100%;background:var(--pink);width:100%}
+.qcard{background:var(--card);border:4px solid var(--line);border-radius:20px;box-shadow:7px 7px 0 var(--line);padding:16px}
+.qcard .kind{font-family:Lalezar;color:var(--pink);font-size:18px}
+.qcard .qt{font-size:20px;font-weight:800;margin:4px 0 14px;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;font-weight:800;text-align:start;min-height:56px;font-size:17px}
+.opt.ok{background:#bff0c8;color:#141414;animation:pop .35s}.opt.no{background:#ffc4cf;color:#141414;animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:12px;font-weight:800;font-size:17px;min-height:28px}
+.combo{font-family:Lalezar;color:var(--pink);font-size:22px}
+.end{text-align:center}.end .stars{font-size:52px;letter-spacing:6px}.end .big{font-family:Lalezar;font-size:56px;color:var(--g);line-height:1}
+.miss{text-align:start;margin-top:12px}.miss div{border-bottom:2px dashed var(--mut);padding:8px 0;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+</style>
+<section class="v" id="v-quiz"><div id="quizBox"></div></section>
+
+<style>
+.games{display:grid;gap:12px}
+.gcard{display:block;width:100%;text-align:start;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:14px 16px}
+.gcard b{font-family:Lalezar;font-size:24px;display:block}.gcard small{color:var(--mut);font-weight:700}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:3px solid var(--line);border-radius:14px;background:var(--card);padding:10px;font-weight:800;min-height:64px;font-size:15px;line-height:1.4}
+.tile.sel{background:var(--y);color:#141414}.tile.ok{background:#bff0c8;color:#141414;opacity:.55}.tile.no{background:#ffc4cf;color:#141414}
+.tl{display:grid;gap:10px}
+.ev{display:flex;gap:10px;align-items:center;border:3px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;font-weight:800;text-align:start;min-height:56px;width:100%}
+.ev em{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;background:var(--bg)}
+.ev.ok{background:#bff0c8;color:#141414}.ev.ok em{background:var(--g);color:#fff}
+</style>
+<section class="v" id="v-games">
+ <h2 class="sec">ألعاب المراجعة</h2>
+ <p class="lead">للتسلية والحفظ بنفس الوقت.</p>
+ <div class="games" id="gamesMenu"></div>
+ <div id="gameBox"></div>
+</section>
+
+<style>
+.ess .ans{background:var(--soft);border-inline-start:5px solid var(--g);padding:10px 12px;border-radius:10px;margin-top:10px}
+.ess h3{font-size:19px;color:var(--gd);margin-bottom:8px;line-height:1.45}
+.tag{display:inline-block;background:var(--pink);color:#fff;border:2.5px solid var(--line);border-radius:8px;padding:0 8px;font-family:Lalezar;font-size:15px;margin-inline-end:6px}
+</style>
+<section class="v" id="v-essay">
+ <h2 class="sec">الأسئلة المقالية</h2>
+ <p class="lead">بالامتحان تجاوب 3 من 4. اكتب جوابك بورقة، بعدين اكشف الجواب النموذجي وقيّم نفسك.</p>
+ <div id="essays"></div>
+</section>
+
+<section class="v" id="v-focus">
+ <h2 class="sec">⭐ أهم النقاط</h2>
+ <p class="lead">أكثر شي متوقع يجي بالامتحان، ونصيحة الأستاذ عن Unity. اقراها قبل الامتحان بساعة.</p>
+ <div id="focus"></div>
+</section>
+<style>
+.brd{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.brd li{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px 12px;min-height:56px}
+.brd .r{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-family:Lalezar;font-size:17px;background:var(--card)}
+.brd li:nth-child(1) .r{background:#FFD23F;color:#141414}.brd li:nth-child(2) .r{background:#d9d9d9;color:#141414}.brd li:nth-child(3) .r{background:#e0a36b;color:#141414}
+.brd .nm{font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.brd .nm small{display:block;color:var(--mut);font-size:12px}
+.brd .sc{font-family:Lalezar;font-size:20px;white-space:nowrap}
+.brd li.me{background:var(--y);color:#141414}.brd li.me .nm small{color:#141414}
+#nameDlg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+#nameDlg[hidden]{display:none}
+#nameDlg .box{width:min(420px,100%);margin:0}
+#nameDlg input{width:100%;font:inherit;font-size:18px;font-weight:800;padding:10px 12px;border:3px solid var(--line);border-radius:12px;margin:10px 0 12px;background:var(--card);color:inherit}
+</style>
+<section class="v" id="v-board">
+ <h2 class="sec">🏆 المتصدرين</h2>
+ <p class="lead">كل نجمة وكل جواب صح يزيد نقاطك ⭐. نافس جماعتك قبل الامتحان!</p>
+ <div class="box" id="meCard"></div>
+ <ol class="brd" id="brd"></ol>
+ <div class="row" style="margin-top:14px;justify-content:flex-start"><button class="btn" id="brdRef">🔄 حدّث</button><button class="btn alt" id="brdName">✏️ غيّر اسمي</button></div>
+</section>
+</main>
+<div id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box">
+ <h3 id="ndT" class="lal" style="font-size:24px;margin:0">🐍 شنو اسمك يا بطل؟</h3>
+ <p style="margin:4px 0 0;color:var(--mut);font-weight:700">اسمك يطلع بلوحة المتصدرين ويه بقية الطلاب.</p>
+ <input id="ndIn" maxlength="24" autocomplete="nickname" placeholder="مثلاً: أحمد مقداد">
+ <div class="row" style="justify-content:flex-start"><button class="btn g" id="ndOk">يلا نلعب</button><button class="btn alt" id="ndSkip">بعدين</button></div>
+</div></div>
+
+<nav class="tabs" role="tablist">
+ <button data-v="map" aria-selected="true"><i>🗺️</i>المستويات</button>
+ <button data-v="focus"><i>⭐</i>ركّز</button>
+ <button data-v="games"><i>🎮</i>ألعاب</button>
+ <button data-v="essay"><i>✍️</i>مقالي</button>
+ <button data-v="boss"><i>🐍</i>المعركة</button>
+ <button data-v="board"><i>🏆</i>المتصدرين</button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=(q,o,a,k='mcq')=>({q,o,a,k});
+const TF=(q,a)=>({q,o:['صح','خطأ'],a:a?0:1,k:'tf'});
+const F=(q,o)=>({q,o,a:0,k:'fill'});
+
+const LV=[
+{n:1,t:'مقدمة: شنو البرمجة وكيف يفهمنا الحاسوب',s:'المحاضرة 1 (الجزء الأول)',croc:'الحاسوب ما يخمّن، ينفّذ حرفياً.. مثل أخوك الصغير من تگله «سد الباب»، يسده وانت بعدك برا.',
+html:`<h3>شنو البرمجة؟</h3><p>البرمجة هي <span class="key">كتابة تعليمات دقيقة ومرتّبة يفهمها الحاسوب وينفّذها خطوة بخطوة</span>.</p><p>التشبيه: الحاسوب مثل مصوّر جديد ينفّذ السيناريو حرفياً، ما يخمّن، ينفّذ اللي تكتبه بس.</p>
+<table><tr><th>المصطلح</th><th>معناه</th></tr><tr><td>المبرمج Programmer</td><td>الشخص اللي يكتب الكود ويختبره ويصلح أخطاءه</td></tr><tr><td>الكود Code</td><td>النص اللي نكتب بيه التعليمات باستخدام لغة برمجة</td></tr><tr><td>البرنامج Program</td><td>مجموعة تعليمات تؤدي مهمة محددة، مثل تطبيق الطقس أو محرر الصور</td></tr></table>
+<h3>ليش البرمجة لطالب الإعلام؟ (4)</h3><ol><li><b>تحليل الجمهور:</b> قراءة آلاف التعليقات ومعرفة اتجاه الرأي العام خلال دقائق.</li><li><b>صحافة البيانات:</b> تحويل الجداول والأرقام إلى قصص ومخططات.</li><li><b>الذكاء الاصطناعي:</b> فهم الأدوات اللي تغيّر طريقة إنتاج الخبر.</li><li><b>الأتمتة:</b> جدولة النشر وجمع الأخبار تلقائياً.</li></ol>
+<h3>كيف يفهم الحاسوب أوامرنا؟</h3><p>الحاسوب ما يفهم إلا <span class="key">لغة الآلة 0 و 1 (Machine Code)</span>. انت تكتب الكود بلغة قريبة من الإنسان ← <b>المترجم Compiler</b> يحوّله للغة الآلة ← الحاسوب ينفّذ.</p>
+<p><b>خصائص المترجم (3):</b> 1) ترجمة كاملة: يترجم البرنامج <span class="key">كله دفعة واحدة</span>. 2) كشف الأخطاء قبل التشغيل. 3) ينتج ملف تنفيذي جاهز للتشغيل.</p>`,
+qs:[T('البرمجة هي:',['كتابة تعليمات دقيقة ومرتبة ينفذها الحاسوب','تصميم الشعارات','تصفح الإنترنت','تحرير الصور'],0),
+T('الشخص اللي يكتب الكود ويختبره ويصلح أخطاءه:',['المبرمج','المترجم','المستخدم','المصمم'],0),
+T('النص اللي نكتب بيه التعليمات باستخدام لغة برمجة:',['الكود','البرنامج','المترجم','الخوارزمية'],0),
+T('مجموعة تعليمات تؤدي مهمة محددة مثل تطبيق الطقس:',['البرنامج','الكود','المتغير','الشرط'],0),
+T('الحاسوب ما يفهم إلا:',['لغة الآلة 0 و 1','بايثون','الإنكليزية','HTML'],0),
+T('المترجم Compiler يترجم البرنامج:',['كله دفعة واحدة','سطر بسطر أثناء التشغيل','نصفه فقط','بعد التشغيل'],0),
+T('«تحويل الجداول والأرقام إلى قصص ومخططات» من فوائد البرمجة للإعلامي وتسمى:',['صحافة البيانات','الأتمتة','تحليل الجمهور','الذكاء الاصطناعي'],0),
+T('«جدولة النشر وجمع الأخبار تلقائياً» تسمى:',['الأتمتة','صحافة البيانات','تحليل الجمهور','الخوارزمية'],0),
+F('عدد خصائص المترجم ____.',['3','4','2','5']),
+TF('المترجم يكشف الأخطاء قبل تشغيل البرنامج.',true),
+TF('الحاسوب يخمّن الأوامر الناقصة ويكملها.',false)]},
+
+{n:2,t:'بايثون والخوارزمية',s:'المحاضرة 1 (الجزء الثاني)',croc:'المدخلات ← المعالجة ← المخرجات.. مثل المطبخ: طماطة ← تقطيع ← زلاطة.',
+html:`<h3>ليش نتعلّم بايثون؟ (3)</h3><p>برنامج Hello بـ C++ ياخذ <b>6 أسطر</b>، وبـ Python <span class="key">سطر واحد</span>: <code class="en">print("Hello")</code></p><ol><li>سهلة القراءة والكتابة: أوامرها قريبة من الإنكليزية.</li><li>لغة البيانات والذكاء الاصطناعي.</li><li>مجانية ومكتباتها جاهزة لتحليل النصوص ورسم المخططات وجمع البيانات.</li></ol>
+<h3>الخوارزمية Algorithm</h3><p><span class="key">مجموعة خطوات منطقية مرتّبة توصلنا إلى حل مشكلة معيّنة</span>. نكتبها بلغتنا أولاً ثم نحوّلها لكود.</p><p><b>صفاتها (3):</b> 1) واضحة: ما تحتمل أكثر من معنى. 2) مرتّبة: تغيير الترتيب يغيّر النتيجة. 3) لها بداية ونهاية محددتان.</p><p><b>مثال:</b> التحقق من خبر: استلام الخبر ← البحث عن المصدر الأصلي ← مقارنته بمصدرين موثوقين ← تأكدت؟ نعم: انشر / لا: أوقف النشر.</p>
+<h3>مدخلات ← معالجة ← مخرجات</h3><table><tr><th>المرحلة</th><th>مثال معدّل التفاعل</th></tr><tr><td>المدخلات Input</td><td>الإعجابات 450 والمتابعين 9000</td></tr><tr><td>المعالجة Process</td><td>نقسم الإعجابات على المتابعين ونضرب بـ 100</td></tr><tr><td>المخرجات Output</td><td>معدل التفاعل = 5٪، يظهر <span class="key">5.0</span></td></tr></table>
+<pre class="en" dir="ltr">likes = 450
+followers = 9000
+rate = likes / followers * 100
+print(rate)   # 5.0</pre>`,
+qs:[T('برنامج Hello بـ C++ ستة أسطر، وبـ Python:',['سطر واحد','ثلاثة أسطر','ستة أسطر','عشرة أسطر'],0),
+T('الخطوات المنطقية المرتبة لحل مشكلة تسمى:',['الخوارزمية','المتغير','المكتبة','الكود'],0),
+T('من صفات الخوارزمية:',['لها بداية ونهاية محددتان','تحتمل أكثر من معنى','ترتيبها ما يهم','بلا نهاية'],0),
+T('«نقسم الإعجابات على المتابعين ونضرب بـ 100» تمثل:',['المعالجة','المدخلات','المخرجات','الخوارزمية'],0),
+T('«عدد الإعجابات 450 وعدد المتابعين 9000» تمثل:',['المدخلات','المعالجة','المخرجات','الدالة'],0),
+T('ناتج 450 / 9000 * 100:',['5.0','50','0.05','20'],0),
+T('من أسباب تعلّم بايثون:',['لغة البيانات والذكاء الاصطناعي','لأنها مدفوعة الثمن','لأنها لغة الآلة','لأنها تحتاج 6 أسطر للطباعة'],0),
+T('عدد صفات الخوارزمية:',['3','4','2','5'],0),
+F('الخوارزمية مرتّبة: تغيير ____ يغيّر النتيجة.',['الترتيب','اللون','الخط','الاسم']),
+TF('الخوارزمية نكتبها بلغتنا العادية أولاً ثم نحوّلها لكود.',true),
+TF('ظهور 5.0 على الشاشة يمثل المدخلات.',false)]},
+
+{n:3,t:'أشهر لغات البرمجة السهلة',s:'المحاضرة 2 | احفظ مستوى السهولة',croc:'«سكراتش وHTML سهلات جداً، بايثون وSQL سهلات، والجافا وR متوسطات».',
+html:`<h3>شنو يخلّي اللغة سهلة؟ (4 شروط)</h3><ol><li><b>كتابة بسيطة:</b> أوامر قصيرة قريبة من الكلام العادي.</li><li><b>نتيجة سريعة:</b> تشوف الناتج فوراً.</li><li><b>مجتمع كبير:</b> آلاف الدروس والأمثلة المجانية.</li><li><b>أدوات مجانية:</b> تجرّب بالمتصفح بدون شراء.</li></ol>
+<h3>ما أكو لغة أفضل، أكو لغة أنسب لهدفك</h3><ul><li><b>البداية من الصفر:</b> Scratch</li><li><b>البيانات:</b> Python · SQL · R</li><li><b>الويب:</b> HTML &amp; CSS · JavaScript</li></ul>
+<h3>مقارنة اللغات الست ⭐</h3><table><tr><th>اللغة</th><th>أهم استخداماتها</th><th>السهولة</th></tr>
+<tr><td class="en">Scratch</td><td>ألعاب وقصص تفاعلية</td><td>سهلة جداً</td></tr>
+<tr><td class="en">HTML &amp; CSS</td><td>تصميم صفحات الويب</td><td>سهلة جداً</td></tr>
+<tr><td class="en">Python</td><td>البيانات والأتمتة والذكاء الاصطناعي</td><td>سهلة</td></tr>
+<tr><td class="en">SQL</td><td>استرجاع البيانات وتحليلها</td><td>سهلة</td></tr>
+<tr><td class="en">JavaScript</td><td>تفاعل صفحات الويب</td><td>متوسطة</td></tr>
+<tr><td class="en">R</td><td>الإحصاء والمخططات</td><td>متوسطة</td></tr></table>
+<h3>اختر لغتك حسب هدفك</h3><table><tr><th>هدفك</th><th>اللغة</th></tr><tr><td>أبدأ من الصفر</td><td>Scratch ← Python</td></tr><tr><td>تحليل البيانات والتعليقات</td><td>Python + SQL</td></tr><tr><td>أصنع موقع</td><td>HTML &amp; CSS ← JavaScript</td></tr><tr><td>بحث إحصائي أو استبيان</td><td>R</td></tr></table><p><b>القاعدة الذهبية:</b> التزم بلغة وحدة لحد ما تنهي بيها مشروع صغير.</p>`,
+qs:[T('مستوى سهولة HTML & CSS:',['سهلة جداً','صعبة','متوسطة','سهلة'],0),
+T('من اللغات «المتوسطة» بالمحاضرة:',['R','Python','SQL','Scratch'],0),
+T('مستوى سهولة Python:',['سهلة','سهلة جداً','متوسطة','صعبة'],0),
+T('مستوى سهولة JavaScript:',['متوسطة','سهلة جداً','سهلة','صعبة جداً'],0),
+T('لمن يريد تحليل البيانات والتعليقات:',['Python + SQL','Scratch','HTML & CSS','R فقط'],0),
+T('لمن يريد البداية من الصفر تماماً:',['Scratch ثم Python','R','SQL','JavaScript'],0),
+T('لمن يريد بحث إحصائي أو استبيان:',['R','HTML & CSS','Scratch','JavaScript'],0),
+T('«تشوف ناتج اللي كتبته فوراً» من شروط اللغة السهلة وتسمى:',['نتيجة سريعة','كتابة بسيطة','مجتمع كبير','أدوات مجانية'],0),
+T('عدد شروط اللغة السهلة:',['4','3','5','6'],0),
+F('القاعدة الذهبية: التزم بلغة ____ لحد ما تنهي بيها مشروع صغير.',['وحدة','ثنتين','ثلاث','كل يوم']),
+TF('حسب المحاضرة: ما أكو لغة أفضل، أكو لغة أنسب لهدفك.',true),
+TF('SQL مستوى سهولتها متوسطة.',false)]},
+
+{n:4,t:'اللغات الست بالتفصيل وكوداتها',s:'المحاضرة 2 | احفظ الناتج للعملي',croc:'سكراتش تبرمج بيها بقطع ملونة مثل الليغو.. أول لغة برمجة إذا دست عليها حافي تتأذى.',
+html:`<table><tr><th>اللغة</th><th>تعريفها</th><th>الكود ← الناتج</th></tr>
+<tr><td class="en">Python</td><td>متعددة الاستخدامات، قريبة من الإنكليزية</td><td><code class="en">comments.count("great")</code> ← <span class="key">2</span> (للقائمة great, bad, great)</td></tr>
+<tr><td class="en">JavaScript</td><td>لغة صفحات الإنترنت التفاعلية، تشتغل داخل كل متصفح بدون تثبيت</td><td><code class="en">likes = 10; likes = likes + 1</code> ← <span class="key">11</span> (زر الإعجاب)</td></tr>
+<tr><td class="en">HTML &amp; CSS</td><td>HTML تبني هيكل الصفحة، CSS تتحكم بالألوان والخطوط</td><td><code class="en">&lt;h1&gt;Breaking News&lt;/h1&gt;</code> + <code class="en">h1 {color: crimson}</code> ← عنوان أحمر</td></tr>
+<tr><td class="en">SQL</td><td>لغة قواعد البيانات: تسأل القاعدة سؤال واضح</td><td><code class="en">SELECT title, views FROM articles WHERE views &gt; 1000</code> ← المقالات فوق ألف قراءة</td></tr>
+<tr><td class="en">R</td><td>لغة الإحصاء</td><td><code class="en">mean(c(120, 340, 560))</code> ← <span class="key">340</span> (المتوسط)</td></tr>
+<tr><td class="en">Scratch</td><td>لغة مرئية من <span class="key">معهد MIT</span>، قطع ملونة مثل الليغو</td><td>عند نقر العلم الأخضر ← قل مرحباً</td></tr></table>
+<h3>الأمر نفسه بست لغات</h3><p class="en" dir="ltr">Python/R: print("Hello") · JavaScript: console.log("Hello"); · HTML: &lt;p&gt;Hello&lt;/p&gt; · SQL: SELECT 'Hello'; · Scratch: قل مرحباً</p><p>الشكل يختلف، بس الفكرة وحدة.</p>
+<h3>اللغات تشتغل سوية (تقرير أسعار السوق)</h3><ol><li><b>SQL:</b> نستخرج الأسعار من قاعدة البيانات</li><li><b>Python:</b> نحلّل التغيرات ونحسب المتوسطات</li><li><b>HTML &amp; CSS:</b> نبني صفحة التقرير</li><li><b>JavaScript:</b> نضيف مخطط تفاعلي</li></ol>
+<h3>مصادر مجانية (5)</h3><p>Elzero Web School (بايثون بالعربي على يوتيوب) · python.org · w3schools.com · kaggle.com/learn · freecodecamp.org</p>`,
+qs:[T('اللغة المرئية من معهد MIT:',['Scratch','R','SQL','Python'],0),
+T('لغة قواعد البيانات:',['SQL','CSS','R','JavaScript'],0),
+T('اللغة اللي صُممت للإحصاء:',['R','HTML','Scratch','JavaScript'],0),
+T('لغة تشتغل داخل كل متصفح بدون تثبيت:',['JavaScript','R','SQL','C++'],0),
+T('ناتج comments.count("great") للقائمة ["great","bad","great"]:',['2','1','3','0'],0),
+T('ناتج likes = 10; likes = likes + 1:',['11','10','1','101'],0),
+T('ناتج mean(c(120, 340, 560)) بلغة R:',['340','120','1020','560'],0),
+T('بالتقرير التفاعلي، الخطوة الأولى تكون بلغة:',['SQL','JavaScript','HTML','Python'],0),
+T('أمر الطباعة بلغة JavaScript:',['console.log("Hello");','print("Hello")','SELECT \'Hello\';','<p>Hello</p>'],0),
+T('مصدر عربي لتعلّم بايثون على يوتيوب:',['Elzero Web School','kaggle','w3schools','python.org'],0),
+F('HTML تبني ____ الصفحة، و CSS تتحكم بالألوان والخطوط.',['هيكل','ألوان','سرعة','قاعدة بيانات']),
+TF('بالتقرير التفاعلي، JavaScript تضيف المخطط التفاعلي.',true),
+TF('Scratch تحتاج كتابة كود طويل.',false)]},
+
+{n:5,t:'كيف تتعلّم لغة البرمجة',s:'المحاضرة 3 | المفاهيم الأربعة مهمة',croc:'رسالة الخطأ مو فشل، هي خريطة.. بس ليش دايماً الخطأ يطلع بالسطر اللي انت متأكد منه 100٪؟',
+html:`<h3>البرمجة مهارة، مو معلومة تحفظها</h3><p>مثل السباحة وقيادة السيارة وكتابة الخبر: <span class="key">خلّي أغلب وقتك للكتابة والتجربة والخطأ</span>، مو للمشاهدة.</p>
+<h3>خريطة الطريق: 4 مراحل</h3><ol><li>الأساسيات</li><li>مشروع صغير</li><li>المكتبات الجاهزة</li><li>مشروع حقيقي</li></ol>
+<h3>المفاهيم الأربعة الموجودة بكل اللغات ⭐</h3><table><tr><th>المفهوم</th><th>مثال</th><th>معناه</th></tr>
+<tr><td>المتغير Variable</td><td class="en">name = "Ali"</td><td>صندوق له اسم نحفظ بيه قيمة</td></tr>
+<tr><td>الشرط Condition</td><td class="en">if likes &gt; 100:</td><td>نفّذ الأمر بس إذا تحقّق الشرط</td></tr>
+<tr><td>التكرار Loop</td><td class="en">for post in posts:</td><td>كرّر نفس الأمر لكل منشور</td></tr>
+<tr><td>الدالة Function</td><td class="en">def count_words(text):</td><td>مجموعة أوامر لها اسم نستدعيها وقت ما نريد</td></tr></table>
+<h3>مشاريع وخطة</h3><p>مشاريع المبتدئ: عدّاد كلمات المقال، حاسبة معدّل التفاعل، مولّد العناوين (ومحلّل التعليقات متوسط). الخطة: <span class="key">20 دقيقة يومياً</span> أحسن من 3 ساعات مرة بالأسبوع.</p>
+<h3>رسالة الخطأ</h3><p><code class="en">print(nmae)</code> ← <b>NameError</b>: خطأ بالاسم، السطر الثاني، كتبنا nmae بدل name.</p><p><b>5 خطوات لحل أي مشكلة:</b> اقرا الرسالة كاملة، راجع السطر حرف حرف، اطبع القيم، غيّر شي واحد بكل مرة، ابحث أو اسأل بعد التجربة.</p>
+<p><b>أخطاء المبتدئين (4):</b> التنقل بين اللغات، المشاهدة بدون تطبيق، الخوف من رسائل الخطأ، نسخ الكود بدون فهم.</p>
+<p><b>الذكاء الاصطناعي:</b> معلّم خاص، مو بديل. استخدمه لشرح الخطأ والكود، مو لحل الواجب نيابة عنك.</p>`,
+qs:[T('«صندوق له اسم نحفظ فيه قيمة» هو:',['المتغير','الدالة','الشرط','التكرار'],0),
+T('الأمر for post in posts يمثل:',['التكرار','الشرط','المتغير','الطباعة'],0),
+T('الأمر if likes > 100: يمثل:',['الشرط','التكرار','الدالة','المتغير'],0),
+T('«مجموعة أوامر لها اسم نستدعيها وقت ما نريد» هي:',['الدالة','المتغير','الشرط','المكتبة'],0),
+T('نوع الخطأ في print(nmae):',['NameError خطأ بالاسم','خطأ بالحساب','خطأ بالترجمة','خطأ بالتكرار'],0),
+T('المرحلة الثالثة بخريطة تعلّم البرمجة:',['المكتبات الجاهزة','الأساسيات','مشروع حقيقي','مشروع صغير'],0),
+T('المرحلة الأولى بخريطة تعلّم البرمجة:',['الأساسيات','مشروع حقيقي','المكتبات الجاهزة','مشروع صغير'],0),
+T('حسب الخطة، الأفضل للتعلّم:',['20 دقيقة يومياً','3 ساعات مرة بالأسبوع','مشاهدة الفيديوهات فقط','يوم قبل الامتحان'],0),
+T('من أخطاء المبتدئين:',['نسخ الكود بدون فهم','قراءة رسالة الخطأ','التطبيق بعد المشاهدة','الالتزام بلغة وحدة'],0),
+T('من مشاريع المبتدئ تماماً:',['عدّاد كلمات المقال','محلّل التعليقات','لعبة ثلاثية الأبعاد','محرّك بحث'],0),
+F('الذكاء الاصطناعي بالتعلّم: معلّم خاص، مو ____.',['بديل','مبرمج','كود','مترجم']),
+TF('البرمجة مهارة، مو معلومة تحفظها.',true),
+TF('محلّل التعليقات مشروع للمبتدئ تماماً.',false)]},
+
+{n:6,t:'تطوير الويب وتطوير الألعاب',s:'المحاضرة 4 | مثال المطعم وحلقة اللعبة',croc:'الواجهة الأمامية صالة المطعم، والخلفية المطبخ، وقاعدة البيانات المخزن.. والثعبان يم الصينية.',
+html:`<h3>شنو يصير لما تفتح موقع؟</h3><p>المتصفح ← الطلب عبر الإنترنت ← <b>الخادم</b> يجهّز الصفحة من قاعدة البيانات ← الصفحة توصلك، وكلشي بأقل من ثانية.</p>
+<h3>مثال المطعم ⭐</h3><table><tr><th>الجزء</th><th>بالمطعم</th><th>اللغات</th></tr>
+<tr><td>الواجهة الأمامية Frontend</td><td>صالة المطعم: كل اللي يشوفه الزبون</td><td class="en">HTML · CSS · JavaScript</td></tr>
+<tr><td>الواجهة الخلفية Backend</td><td>المطبخ: يستلم الطلب ويجهّزه</td><td class="en">Python · PHP · Node.js</td></tr>
+<tr><td>قاعدة البيانات</td><td>المخزن</td><td class="en">SQL</td></tr></table>
+<h3>ثلاث طبقات للصفحة</h3><p><b>HTML = الهيكل</b> (جدران البيت) · <b>CSS = التصميم</b> (الطلاء والأثاث) · <b>JavaScript = التفاعل</b> (الكهرباء). الترتيب: الهيكل ثم التصميم ثم التفاعل.</p>
+<p>بدون برمجة: WordPress · Wix. تصميم مرئي: Webflow · Framer. النشر المجاني: GitHub Pages.</p>
+<h3>تطوير الألعاب</h3><p><b>5 أدوار:</b> المبرمج، مصمم اللعبة، الفنان، كاتب القصة، مصمم الصوت.</p>
+<p><b>حلقة اللعبة:</b> اقرأ المدخلات ← حدّث الحالة ← ارسم الشاشة ← ترجع، تتكرر <span class="key">30 أو 60 مرة بالثانية (60 FPS)</span>.</p>
+<table><tr><th>المحرّك</th><th>لغته</th><th>مناسب لـ</th></tr><tr><td class="en">Scratch</td><td>قطع ملوّنة</td><td>المبتدئ تماماً</td></tr><tr><td class="en">Godot</td><td class="en">GDScript</td><td>البداية الجادة، لغته تشبه بايثون</td></tr><tr><td class="en">Unity</td><td class="en">C#</td><td>ألعاب الهاتف وثنائية وثلاثية الأبعاد</td></tr><tr><td class="en">Unreal</td><td class="en">C++</td><td>الألعاب الضخمة بالرسوم الواقعية</td></tr></table>
+<p><b>نصيحة الأستاذ:</b> <span class="key">ابدأوا بمحرّك Unity</span>، لأنه مجاني وسهل التعامل.</p>
+<p><b>من الفكرة للنشر (5):</b> الفكرة والقصة ← النموذج الأولي ← البناء ← الاختبار ← النشر على itch.io. وأكثر مرحلة يتجاهلها المبتدئ: <b>النموذج الأولي</b>.</p>`,
+qs:[T('بمثال المطعم، الواجهة الأمامية Frontend تشبه:',['صالة المطعم','المطبخ','المخزن','الكاشير'],0),
+T('بمثال المطعم، الواجهة الخلفية Backend تشبه:',['المطبخ','صالة المطعم','المخزن','القائمة'],0),
+T('بمثال المطعم، قاعدة البيانات تشبه:',['المخزن','المطبخ','الصالة','النادل'],0),
+T('من لغات الواجهة الخلفية بالمحاضرة:',['Node.js','CSS','HTML','Scratch'],0),
+T('JavaScript بطبقات الصفحة تمثل:',['التفاعل','الهيكل','التصميم','قاعدة البيانات'],0),
+T('حلقة اللعبة تتكرر غالباً:',['30 أو 60 مرة بالثانية','مرة بالدقيقة','مرة وحدة','1000 مرة بالثانية'],0),
+T('المحرّك اللي نصح بيه الأستاذ للبداية:',['Unity','Unreal','Godot','Scratch'],0),
+T('لغة محرّك Unity:',['C#','C++','GDScript','Python'],0),
+T('المحرّك اللي لغته تشبه بايثون:',['Godot','Unity','Unreal','Scratch'],0),
+T('أكثر مرحلة يتجاهلها المبتدئون بصناعة اللعبة:',['النموذج الأولي','النشر','الاختبار','الفكرة'],0),
+T('منصة نشر الألعاب المجانية بالمحاضرة:',['itch.io','GitHub Pages','Wix','Kaggle'],0),
+F('ترتيب تعلّم الويب: الهيكل ثم ____ ثم التفاعل.',['التصميم','الخادم','قاعدة البيانات','النشر']),
+TF('أول خطوة بحلقة اللعبة: قراءة المدخلات.',true),
+TF('WordPress يحتاج برمجة من الصفر.',false)]}
+];
+const ALL=LV.flatMap(l=>l.qs);
+const ES=[['عرّف البرمجة، وميّز بين المبرمج والكود والبرنامج.','البرمجة كتابة تعليمات دقيقة ومرتبة يفهمها الحاسوب وينفذها خطوة بخطوة، فهو لا يخمّن بل ينفّذ ما يُكتب فقط. المبرمج: من يكتب الكود ويختبره ويصلح أخطاءه. الكود: النص الذي نكتب به التعليمات بلغة برمجة. البرنامج: مجموعة تعليمات تؤدي مهمة محددة كتطبيق الطقس.'],
+['لماذا يحتاج طالب الإعلام إلى البرمجة؟','1) تحليل الجمهور: قراءة آلاف التعليقات ومعرفة اتجاه الرأي العام خلال دقائق. 2) صحافة البيانات: تحويل الأرقام إلى قصص ومخططات. 3) الذكاء الاصطناعي: فهم أدوات إنتاج الخبر الحديثة. 4) الأتمتة: جدولة النشر وجمع الأخبار تلقائياً.'],
+['كيف يفهم الحاسوب أوامرنا؟ وما خصائص المترجم؟','الحاسوب لا يفهم إلا لغة الآلة (0 و1)، فنكتب الكود بلغة قريبة من لغة الإنسان ثم يحوّله المترجم (Compiler) إلى لغة الآلة. خصائصه: يترجم البرنامج كله دفعة واحدة، ويكشف الأخطاء قبل التشغيل، وينتج ملفاً تنفيذياً جاهزاً.'],
+['عرّف الخوارزمية، واذكر صفاتها مع مثال.','مجموعة خطوات منطقية مرتبة توصلنا إلى حل مشكلة معينة، تُكتب بلغتنا أولاً ثم تُحوّل إلى كود. صفاتها: واضحة لا تحتمل أكثر من معنى، مرتبة (تغيير الترتيب يغيّر النتيجة)، لها بداية ونهاية. مثال: التحقق من الخبر: استلامه، البحث عن مصدره الأصلي، مقارنته بمصدرين موثوقين، ثم النشر إن تأكدت صحته أو إيقافه.'],
+['لماذا نتعلم لغة بايثون؟','1) سهلة القراءة والكتابة وأوامرها قريبة من الإنكليزية (طباعة Hello بسطر واحد بدل 6 أسطر في C++). 2) لغة البيانات والذكاء الاصطناعي. 3) مجانية ومكتباتها جاهزة لتحليل النصوص ورسم المخططات وجمع البيانات.'],
+['ما الشروط التي تجعل لغة البرمجة سهلة؟','كتابة بسيطة بأوامر قصيرة قريبة من الكلام العادي، نتيجة سريعة ترى ناتجها فوراً، مجتمع كبير من الدروس والأمثلة المجانية، أدوات مجانية تعمل في المتصفح.'],
+['عدّد المفاهيم الأربعة الموجودة في كل لغات البرمجة مع مثال.','المتغير: صندوق له اسم نحفظ فيه قيمة (name = "Ali"). الشرط: تنفيذ الأمر إذا تحقق الشرط (if likes > 100). التكرار: تكرار الأمر لكل عنصر (for post in posts). الدالة: مجموعة أوامر لها اسم نستدعيها متى شئنا (def count_words).'],
+['اذكر مراحل خريطة تعلّم البرمجة، والأخطاء الشائعة عند المبتدئين.','المراحل: الأساسيات، مشروع صغير، المكتبات الجاهزة، مشروع حقيقي. الأخطاء: التنقل بين اللغات، المشاهدة دون تطبيق، الخوف من رسائل الخطأ، نسخ الكود دون فهم.'],
+['وضّح كيف تعمل لغات البرمجة معاً في تقرير صحفي تفاعلي.','مثال تقرير أسعار السوق: SQL تستخرج الأسعار من قاعدة البيانات، Python تحلّل التغيرات وتحسب المتوسطات، HTML & CSS تبني صفحة التقرير وتصممها، JavaScript تضيف مخططاً تفاعلياً. فكل لغة تتقن جزءاً والمشروع الحقيقي يجمعها.'],
+['ما الفرق بين الواجهة الأمامية والخلفية؟ (مثال المطعم)','الأمامية (Frontend) مثل صالة المطعم: كل ما يراه المستخدم ويتعامل معه، بلغات HTML وCSS وJavaScript. الخلفية (Backend) مثل المطبخ: تستلم الطلب وتجهزه بعيداً عن المستخدم، بلغات Python وPHP وNode.js، وقاعدة البيانات هي المخزن ونتعامل معها بـ SQL.'],
+['اشرح حلقة اللعبة، ومراحل صناعة اللعبة.','حلقة اللعبة: قراءة المدخلات ثم تحديث الحالة ثم رسم الشاشة، وتتكرر غالباً 30 أو 60 مرة بالثانية. المراحل: الفكرة والقصة، النموذج الأولي، البناء، الاختبار، النشر على itch.io.']];
+const FOCUS=[['تعريف','البرمجة','كتابة تعليمات دقيقة ومرتّبة يفهمها الحاسوب وينفّذها خطوة بخطوة. والحاسوب <span class="key">ما يخمّن</span>.'],
+['تعريف','الخوارزمية وصفاتها','خطوات منطقية مرتّبة لحل مشكلة. صفاتها: <span class="key">واضحة، مرتّبة، لها بداية ونهاية</span>.'],
+['مهم كلش','المترجم Compiler','يحوّل الكود للغة الآلة 0 و1، <span class="key">يترجم كله دفعة واحدة</span>، يكشف الأخطاء قبل التشغيل، وينتج ملف تنفيذي.'],
+['احفظ','سهولة اللغات','Scratch و HTML/CSS سهلة جداً · Python و SQL سهلة · JavaScript و R متوسطة.'],
+['عملي','الكودات وناتجها','450/9000*100 = <span class="key">5.0</span> · count("great") = <span class="key">2</span> · likes+1 = <span class="key">11</span> · mean = <span class="key">340</span> · print(nmae) = <span class="key">NameError</span>.'],
+['عدّد','المفاهيم الأربعة','المتغير، الشرط، التكرار، الدالة، مع مثال لكل وحدة.'],
+['اشرح','مثال المطعم','الأمامية = الصالة (HTML CSS JS) · الخلفية = المطبخ (Python PHP Node.js) · قاعدة البيانات = المخزن (SQL).'],
+['نصيحة الأستاذ','محرّك الألعاب','<span class="key">ابدأوا بمحرّك Unity</span> لأنه مجاني وسهل. وحلقة اللعبة 30 أو 60 مرة بالثانية.']];
+const PAIRS=[['Programmer','المبرمج'],['Code','الكود'],['Program','البرنامج'],['Machine Code','لغة الآلة'],['Compiler','المترجم'],['Algorithm','الخوارزمية'],['Input','المدخلات'],['Process','المعالجة'],['Output','المخرجات'],['Variable','المتغير'],['Condition','الشرط'],['Loop','التكرار'],['Function','الدالة'],['NameError','خطأ بالاسم'],['Frontend','الواجهة الأمامية'],['Backend','الواجهة الخلفية']];
+const TIME=[['1','الفكرة والقصة'],['2','النموذج الأولي'],['3','البناء'],['4','الاختبار'],['5','النشر على itch.io']];
+
+let S={xp:0,stars:{},miss:[],ess:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('snake-pg1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('snake-pg1',JSON.stringify(S))}catch(e){};hud();if(window.BRD)BRD.push()};
+const done=()=>Object.values(S.stars).filter(x=>x>0).length;
+const hud=()=>{$('#hXP').textContent=S.xp;$('#hLv').textContent=done()};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const go=v=>{$$('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v||(v==='quiz'&&b.dataset.v===(Q&&Q.boss?'boss':'map'))||(v==='lesson'&&b.dataset.v==='map')));scrollTo(0,0)};
+
+function map(){const d=done();$('#mapBar').style.width=(d*100/6)+'%';
+ $('#map').innerHTML=LV.map((l,i)=>{const st=S.stars[l.n]||0,lock=i>0&&!(S.stars[LV[i-1].n]>0);return `<button class="lvl ${lock?'lock':''} ${st?'done':''}" data-l="${i}" ${lock?'aria-disabled="true"':''}><span class="n">${lock?'🔒':l.n}</span><span><b>${l.t}</b><small>${l.s} | ${l.qs.length} سؤال</small></span><span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></button>`}).join('')+
+ `<button class="lvl boss" data-boss="1"><span class="n">🐍</span><span><b>المعركة النهائية ضد الثعبان</b><small>20 سؤال من كل المادة | 3 قلوب | 15 ثانية</small></span><span class="st">${S.boss?'🏆 '+S.boss+'٪':''}</span></button>`}
+$('#map').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(!b)return;if(b.dataset.boss){boss();return}if(b.classList.contains('lock')){toast('خلص المستوى الي قبله أول');return}lesson(+b.dataset.l)});
+
+function lesson(i){const l=LV[i];$('#lessonBox').innerHTML=`<button class="btn alt" id="back">→ الخريطة</button><h2 class="sec" style="margin-top:12px">${l.n}. ${l.t}</h2><p class="lead">${l.s}</p><div class="croctalk"><span>🐍</span><p>${l.croc}</p></div><div class="box lesson">${l.html}</div><div class="sticky"><button class="btn g full" id="startQ">قريت، ابدأ اختبار المستوى ←</button></div>`;
+ $('#back').onclick=()=>{go('map');map()};$('#startQ').onclick=()=>quiz(l.qs,{lv:l.n,title:'المستوى '+l.n,time:25,hearts:3});go('lesson')}
+
+let Q=null,TM=null;
+const kind={mcq:'اختيار من متعدد',fill:'املأ الفراغ',tf:'صح أو خطأ'};
+function quiz(list,o){Q=Object.assign({list:shuffle(list).map(q=>({q,ord:q.k==='tf'?[0,1]:shuffle(q.o.map((_,i)=>i))})),i:0,ok:0,combo:0,wrong:[],ans:null,hp:o.hearts},o);go('quiz');qrender()}
+function boss(){quiz(shuffle(ALL).slice(0,20),{boss:true,title:'المعركة النهائية',time:15,hearts:3})}
+function qrender(){clearInterval(TM);const g=Q;
+ if(g.i>=g.list.length||g.hp<=0)return qend();
+ const it=g.list[g.i],q=it.q;
+ $('#quizBox').innerHTML=`<div class="qtop"><span class="pill">${g.title}</span><span class="pill">${g.i+1}/${g.list.length}</span><span class="hearts" aria-label="القلوب">${'❤️'.repeat(g.hp)}${'🖤'.repeat(g.hearts-g.hp)}</span>${g.combo>1?`<span class="combo">كومبو ×${g.combo}</span>`:''}</div><div class="timer"><i id="tbar"></i></div>
+ <div class="qcard"><div class="kind">${kind[q.k]}</div><div class="qt">${E(q.q)}</div><div class="opts">${it.ord.map(oi=>`<button class="opt" data-o="${oi}">${E(q.o[oi])}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+ let left=g.time*10;TM=setInterval(()=>{left--;const b=$('#tbar');if(b)b.style.width=(left*10/g.time)+'%';if(left<=0){clearInterval(TM);answer(-1)}},100)}
+function answer(oi){const g=Q;if(g.ans!==null)return;clearInterval(TM);g.ans=oi;const q=g.list[g.i].q,good=oi===q.a;
+ $$('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===q.a)b.classList.add('ok');else if(v===oi)b.classList.add('no')});
+ if(good){g.ok++;g.combo++;S.xp+=5+Math.min(g.combo,5)*2;S.miss=S.miss.filter(x=>x!==ALL.indexOf(q));$('#fb').textContent=g.combo>=3?'🔥 نار! كومبو '+g.combo:['صح! الثعبان فخور بيك','عاش! كمل','بطل!'][Math.random()*3|0]}
+ else{g.combo=0;g.hp--;g.wrong.push(q);const id=ALL.indexOf(q);if(!S.miss.includes(id))S.miss.push(id);$('#fb').textContent=(oi<0?'⏰ خلص الوقت! ':'غلط. ')+'الجواب: '+q.o[q.a]}
+ save();const nx=document.createElement('button');nx.className='btn g full';nx.style.marginTop='12px';nx.textContent=g.hp<=0?'شوف النتيجة':'التالي ←';nx.onclick=()=>{g.i++;g.ans=null;qrender()};$('.qcard').appendChild(nx);nx.focus({preventScroll:true})}
+$('#quizBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.o)});
+function qend(){clearInterval(TM);const g=Q,n=g.list.length,pct=Math.round(g.ok*100/n),dead=g.hp<=0;
+ let st=dead?0:pct>=90?3:pct>=70?2:pct>=50?1:0;
+ if(g.lv){S.stars[g.lv]=Math.max(S.stars[g.lv]||0,st)}if(g.boss&&!dead)S.boss=Math.max(S.boss||0,pct);
+ S.xp+=st*10;save();
+ const msg=dead?'خلصت القلوب! الثعبان لدغك 🐍 ارجع اقرا الشرح وجرب مرة لخ.':st===3?'ثعبان محترف! جاهز للامتحان 🏆':st===2?'زين! راجع أخطائك وارجع على 3 نجوم.':st===1?'نجحت بالمستوى، بس تحتاج مراجعة.':'ما عبرت. اقرا الشرح مرة ثانية.';
+ $('#quizBox').innerHTML=`<div class="qcard end"><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="big">${pct}٪</div><p style="font-weight:800">${g.ok} صح من ${dead?g.i+1:n}</p><p>${msg}</p>${g.wrong.length?`<div class="miss"><b>راجع هذول:</b>${g.wrong.map(q=>`<div>${E(q.q)}<br><span class="key">${E(q.o[q.a])}</span></div>`).join('')}</div>`:''}<div class="row"><button class="btn" id="again">أعيد</button><button class="btn alt" id="toMap">الخريطة</button></div></div>`;
+ $('#again').onclick=()=>g.boss?boss():quiz(g.list.map(x=>x.q),{lv:g.lv,title:g.title,time:g.time,hearts:g.hearts});$('#toMap').onclick=()=>{go('map');map()}}
+
+const G=[['🔗 وصّل المصطلح بمعناه','6 مصطلحات إنكليزية وياها معانيها. وصّل كل وحدة بالصح.','pairs'],['🎮 رتّب مراحل صناعة اللعبة','من الفكرة للنشر: اضغط المراحل الخمس بالترتيب.','time'],['⚡ تحدي السرعة','كل أسئلة المادة، 8 ثواني للسؤال، قلب واحد بس!','speed'],['🔁 أخطائي','أعيد الأسئلة الي غلطت بيها قبل.','miss']];
+$('#gamesMenu').innerHTML=G.map(g=>`<button class="gcard" data-g="${g[2]}"><b>${g[0]}</b><small>${g[1]}</small></button>`).join('');
+$('#gamesMenu').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;
+ if(k==='pairs')pairs();else if(k==='time')timeline();else if(k==='speed')quiz(ALL,{title:'تحدي السرعة',time:8,hearts:1});else{const l=S.miss.map(i=>ALL[i]).filter(Boolean);if(!l.length){toast('ماكو أخطاء، عاشت إيدك!');return}quiz(l,{title:'أخطائي',time:25,hearts:5})}});
+function pairs(){const set=shuffle(PAIRS).slice(0,6);let L=shuffle(set.map((p,i)=>({t:p[0],i}))),R=shuffle(set.map((p,i)=>({t:p[1],i}))),sel=null,got=0,miss=0;
+ const draw=()=>{$('#gameBox').innerHTML=`<div class="box" style="margin-top:14px"><h3 class="lal" style="font-size:22px">وصّل: ${got}/6 | أخطاء: ${miss}</h3><div class="pairs" style="margin-top:10px"><div style="display:grid;gap:10px">${L.map(x=>`<button class="tile en" data-s="L" data-i="${x.i}" style="direction:ltr">${E(x.t)}</button>`).join('')}</div><div style="display:grid;gap:10px">${R.map(x=>`<button class="tile" data-s="R" data-i="${x.i}">${E(x.t)}</button>`).join('')}</div></div></div>`};
+ draw();$('#gameBox').onclick=e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('ok'))return;
+  if(!sel||sel.dataset.s===t.dataset.s){$$('.tile.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');sel=t;return}
+  if(sel.dataset.i===t.dataset.i){[sel,t].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});got++;S.xp+=3;save();if(got===6){$('#gameBox h3').textContent=`خلصت! ${miss} أخطاء 🎉`;const b=document.createElement('button');b.className='btn full';b.textContent='جولة جديدة';b.style.marginTop='12px';b.onclick=pairs;$('#gameBox .box').appendChild(b)}else $('#gameBox h3').textContent=`وصّل: ${got}/6 | أخطاء: ${miss}`}
+  else{miss++;const a=sel;[a,t].forEach(x=>x.classList.add('no'));setTimeout(()=>[a,t].forEach(x=>x.classList.remove('no','sel')),450);$('#gameBox h3').textContent=`وصّل: ${got}/6 | أخطاء: ${miss}`}
+  sel=null};$('#gameBox').scrollIntoView({behavior:'smooth'})}
+function timeline(){let order=shuffle(TIME.map((t,i)=>i)),next=0,miss=0;
+ const draw=()=>{$('#gameBox').innerHTML=`<div class="box" style="margin-top:14px"><h3 class="lal" style="font-size:22px">${next===TIME.length?`رتبتها كلها! أخطاء: ${miss} 🎉`:`اضغط المرحلة رقم ${next+1} | أخطاء: ${miss}`}</h3><div class="tl" style="margin-top:10px">${order.map(i=>`<button class="ev ${i<next?'ok':''}" data-i="${i}"><em>${i<next?i+1:'؟'}</em><span>${E(TIME[i][1])}${i<next?` <span class="key">${E(TIME[i][0])}</span>`:''}</span></button>`).join('')}</div>${next===TIME.length?'<button class="btn full" id="tlAgain" style="margin-top:12px">العب مرة ثانية</button>':''}</div>`;const a=$('#tlAgain');if(a)a.onclick=timeline};
+ draw();$('#gameBox').onclick=e=>{const b=e.target.closest('.ev');if(!b||next===TIME.length)return;const i=+b.dataset.i;if(i===next){next++;S.xp+=2;save()}else{miss++;b.style.animation='shake .35s';setTimeout(()=>b.style.animation='',400);toast('مو هذا، فكّر بالترتيب')}draw()};$('#gameBox').scrollIntoView({behavior:'smooth'})}
+
+$('#essays').innerHTML=ES.map((q,i)=>`<div class="box ess"><h3><span class="tag">س${i+1}</span>${E(q[0])}</h3><button class="btn alt full show" data-i="${i}">اكشف الجواب النموذجي</button><div class="ans" hidden><p style="margin:0">${E(q[1])}</p><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn g rate" data-i="${i}" data-r="1">جاوبته صح ✓</button><button class="btn alt rate" data-i="${i}" data-r="0">أحتاج أراجعه</button></div></div><small class="st" style="font-weight:800;color:var(--gd)">${S.ess[i]===1?'✓ حافظه':S.ess[i]===0?'↺ يحتاج مراجعة':''}</small></div>`).join('');
+$('#essays').addEventListener('click',e=>{const s=e.target.closest('.show');if(s){const a=s.nextElementSibling;a.hidden=!a.hidden;s.textContent=a.hidden?'اكشف الجواب النموذجي':'خفي الجواب';return}
+ const r=e.target.closest('.rate');if(r){const i=+r.dataset.i;S.ess[i]=+r.dataset.r;if(S.ess[i])S.xp+=3;save();r.closest('.box').querySelector('.st').textContent=S.ess[i]?'✓ حافظه':'↺ يحتاج مراجعة'}});
+$('#focus').innerHTML=FOCUS.map(f=>`<div class="box"><h3 class="lal" style="font-size:21px;color:var(--gd)"><span class="tag">${f[0]}</span>${f[1]}</h3><p style="margin:6px 0 0">${f[2]}</p></div>`).join('');
+
+let tt;const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;inset-inline:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:30;background:#141414;color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;text-align:center';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)};
+// ---- Leaderboard: Firebase Realtime Database (project croc-review); each player writes only their own record ----
+const SUBJ='programming',FB='https://croc-review-default-rtdb.europe-west1.firebasedatabase.app/boards/'+SUBJ;
+if(!S.pid){S.pid=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('snake-pg1',JSON.stringify(S))}catch(e){}}
+const clean=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
+let remote=null,fetchedAt=0,busy=false,pushT=null;
+async function pull(force){if(!force&&remote&&Date.now()-fetchedAt<15000)return remote;
+ let r;try{r=await fetch(FB+'.json',{cache:'no-store'})}catch(e){await new Promise(z=>setTimeout(z,1500));try{r=await fetch(FB+'.json',{cache:'no-store'})}catch(e2){throw new Error('net')}}if(!r.ok)throw new Error(r.status);const j=await r.json();remote=(j&&typeof j==='object')?j:{};fetchedAt=Date.now();return remote}
+function rows(d){return Object.entries(d||{}).filter(([k,v])=>v&&typeof v.n==='string'&&v.s>=0&&v.s<=20000).map(([k,v])=>({pid:k,name:clean(v.n)||'لاعب',score:Math.trunc(v.s),lv:Math.trunc(v.l||0),t:v.t||0})).sort((a,b)=>b.score-a.score||a.t-b.t)}
+async function sendNow(){if(busy||!S.name)return;busy=true;S.lastSend=Date.now();try{
+ const rec={n:S.name,s:Math.min(20000,S.xp),l:done(),t:Date.now()};
+ const r=await fetch(FB+'/'+S.pid+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+ if(r.ok){S.sent=S.xp;S.sentName=S.name;try{localStorage.setItem('snake-pg1',JSON.stringify(S))}catch(e){};if(remote){remote[S.pid]=rec;rank()}}}catch(e){}busy=false}
+// Send at most once every 20 seconds.
+const GAP=20000;
+window.BRD={push(){if(!S.name||(S.sent===S.xp&&S.sentName===S.name))return;clearTimeout(pushT);const wait=Math.max(5000,(S.lastSend||0)+GAP-Date.now());pushT=setTimeout(sendNow,wait)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.name&&S.sent!==S.xp&&Date.now()-(S.lastSend||0)>60000){clearTimeout(pushT);sendNow()}});
+function rank(){if(!remote||!S.name)return;const i=rows(remote).findIndex(x=>x.pid===S.pid);const h=$('#hRank');if(i>=0){h.hidden=false;h.querySelector('span').textContent=i+1}}
+async function board(force){go('board');const L=$('#brd');L.innerHTML='<li><span class="nm">جاري التحميل... 🐍</span></li>';
+ try{const d=await pull(force);const R=rows(d);const me=R.findIndex(x=>x.pid===S.pid);
+  $('#meCard').innerHTML=S.name?`<b style="font-size:18px">${E(S.name)}</b> | ⭐ ${S.xp} نقطة | ${me>=0?`ترتيبك <b>#${me+1}</b> من ${R.length}`:'نتيجتك راح تنضاف بعد أول جولة'}`:'ما كتبت اسمك بعد. <button class="btn g" id="meName" style="margin-top:8px">اكتب اسمك ونافس</button>';
+  const mb=$('#meName');if(mb)mb.onclick=askName;
+  L.innerHTML=R.length?R.slice(0,50).map((x,i)=>`<li class="${x.pid===S.pid?'me':''}"><span class="r">${i+1}</span><span class="nm">${E(x.name)}<small>🏆 ${x.lv}/6 مستويات</small></span><span class="sc">⭐ ${x.score}</span></li>`).join(''):'<li><span class="nm">لسه محد لعب. كون أنت الأول!</span></li>';rank()}
+ catch(e){L.innerHTML='<li><span class="nm">ما كدرنا نجيب اللوحة هسه'+(e.message==='net'?' (المتصفح أو النت مانع الاتصال، إذا عندك مانع إعلانات طفيه لهالموقع أو جرب من التلفون)':' (رمز '+E(e.message)+'، جرب بعد شوية)')+'. نقاطك محفوظة وتنرسل لحالها من يرجع الاتصال.</span></li>'}}
+function askName(){$('#ndIn').value=S.name||'';$('#nameDlg').hidden=false;setTimeout(()=>$('#ndIn').focus(),50)}
+$('#ndOk').onclick=()=>{const n=clean($('#ndIn').value);if(n.length<2){toast('اكتب اسم من حرفين أو أكثر');return}S.name=n;$('#nameDlg').hidden=true;save();sendNow().then(()=>{if($('#v-board').classList.contains('on'))board(true)});toast('أهلاً '+n+'! 🐍')};
+$('#ndSkip').onclick=()=>{$('#nameDlg').hidden=true;S.askedName=1;try{localStorage.setItem('snake-pg1',JSON.stringify(S))}catch(e){}};
+$('#ndIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#ndOk').click()});
+$('#brdRef').onclick=()=>board(true);$('#brdName').onclick=askName;$('#hRank').onclick=()=>board();
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;clearInterval(TM);if(v==='boss'){boss();return}if(v==='board'){board();return}go(v);if(v==='map')map()}));
+hud();map();
+if(!S.name&&!S.askedName)askName();else if(S.name){BRD.push();pull().then(rank).catch(()=>{})}
+}
+</script>
+</body>
+</html>
